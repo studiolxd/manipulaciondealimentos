@@ -48,7 +48,7 @@
           "$description": "Sage green: buttons."
         },
         "600": {
-          "$value": "#638156",
+          "$value": "#5f8d49",
           "$description": "Sage green three steps darker than 300: the title of the welcome screen."
         }
       },

@@ -58,6 +58,10 @@
       "choice": {
         "$value": "max({primitive.font.size.44}, calc({primitive.screen.text-min} / var(--slxd-stage-scale)))",
         "$description": "YES / NO answers placed over a scene."
+      },
+      "title": {
+        "$value": "max({primitive.font.size.160}, calc({primitive.screen.title-min} / var(--slxd-stage-scale)))",
+        "$description": "Title of the welcome screen: larger than any other heading."
       }
     },
     "weight": {

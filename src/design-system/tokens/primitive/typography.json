@@ -91,6 +91,9 @@
         "104": {
           "$value": "104px"
         },
+        "160": {
+          "$value": "160px"
+        },
         "$type": "dimension"
       },
       "weight": {
