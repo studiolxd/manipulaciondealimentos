@@ -8,7 +8,19 @@ const meta = {
   component: HandWashing,
   parameters: { stage: true },
   args: {
-    images: { hands: fixtures.kitchen, soap: fixtures.worker, towel: fixtures.worker },
+    images: {
+      hands: fixtures.kitchen,
+      soap: fixtures.worker,
+      towel: fixtures.worker,
+      poses: {
+        rub: { base: fixtures.kitchen, top: fixtures.worker },
+        zones: [
+          { base: fixtures.kitchen, top: fixtures.worker },
+          { base: fixtures.kitchen, top: fixtures.worker },
+          { base: fixtures.kitchen, top: fixtures.worker },
+        ],
+      },
+    },
     labels: {
       checklistTitle: 'Lavado de manos',
       steps: [
@@ -28,9 +40,9 @@ const meta = {
         'Coge una toalla de papel y frótala sobre las manos de arriba abajo.',
       ],
       zones: [
-        { label: 'Palmas', hint: 'Haz círculos amplios con ambas manos enfrentadas.' },
-        { label: 'Dorso', hint: 'Mueve una mano de arriba abajo sobre la otra.' },
-        { label: 'Uñas', hint: 'Frota las uñas contra la palma contraria.' },
+        { label: 'Palmas', hint: 'Haz círculos amplios con ambas manos enfrentadas.', motion: 'circle' },
+        { label: 'Dorso', hint: 'Mueve una mano de arriba abajo sobre la otra.', motion: 'vertical' },
+        { label: 'Uñas', hint: 'Frota las uñas contra la palma contraria, de lado a lado.', motion: 'horizontal' },
       ],
       hands: 'Manos',
       tap: 'Grifo',
@@ -39,6 +51,7 @@ const meta = {
       towel: 'Toalla de papel',
       seconds: (done: number, total: number) => `${done} de ${total} segundos`,
       zone: (current: number, total: number) => `Zona ${current} de ${total}`,
+      wrongMotion: 'Ese no es el movimiento: fíjate en la flecha y en el cursor de ejemplo.',
     },
     onStepDone: fn(),
     onWrongOrder: fn(),

@@ -1,5 +1,5 @@
 import { useSwipe, type SwipeDirection } from '@studiolxd/tramoya'
-import { useId, useImperativeHandle, type CSSProperties, type ReactNode, type Ref } from 'react'
+import { useEffect, useId, useImperativeHandle, useState, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { tokens } from '../../../generated/tokens'
 import styles from './SwipeCard.module.css'
 
@@ -31,6 +31,25 @@ interface SwipeCardProps {
   children: ReactNode
 }
 
+// Whether the player is using the keyboard: since the last key, until the next
+// pointer press. The card takes the focus by itself when it appears, and the
+// browser then shows :focus-visible even to mouse users; the focus outline is
+// only for those moving with the keyboard.
+function useKeyboardInUse(): boolean {
+  const [keyboard, setKeyboard] = useState(false)
+  useEffect(() => {
+    const onKey = () => setKeyboard(true)
+    const onPointer = () => setKeyboard(false)
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('pointerdown', onPointer, true)
+    return () => {
+      window.removeEventListener('keydown', onKey, true)
+      window.removeEventListener('pointerdown', onPointer, true)
+    }
+  }, [])
+  return keyboard
+}
+
 function stageScale(element: HTMLElement): number {
   return Number(getComputedStyle(element).getPropertyValue('--slxd-stage-scale')) || 1
 }
@@ -55,6 +74,7 @@ export function SwipeCard({
     scale: stageScale,
     onSwipe,
   })
+  const keyboard = useKeyboardInUse()
   const descriptionId = useId()
   const hintId = useId()
 
@@ -80,6 +100,7 @@ export function SwipeCard({
       tabIndex={0}
       className={styles.card}
       data-dragging={dragging || reducedMotion || undefined}
+      data-keyboard={keyboard || undefined}
       style={style}
       {...handlers}
     >

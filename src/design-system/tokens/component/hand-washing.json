@@ -56,6 +56,15 @@
     "droplet-background": {
       "$type": "color",
       "$value": "{color.action.primary.background}"
+    },
+    "guide-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.guide-loop}"
+    },
+    "hand-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.press}",
+      "$description": "The top hand catching up with the pointer."
     }
   }
 }

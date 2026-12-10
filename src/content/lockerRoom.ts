@@ -4,7 +4,7 @@ import type { GenderedText } from '@studiolxd/tramoya'
 // health poster (activity 7) and David's conclusion.
 
 const backgroundAlt =
-  'El vestuario del personal: tres filas de taquillas al fondo, un banco corrido delante, un perchero a la izquierda y un cartel en la pared derecha, junto a la puerta.'
+  'El vestuario del personal: un bloque de taquillas de madera de tres filas al fondo, a la izquierda un banco, un perchero con una chaqueta y un paragüero, y a la derecha un cartel en la pared, junto a la puerta.'
 
 // Scene 24
 export const lockerRoom1 = {

@@ -20,7 +20,28 @@ import { icons, type RasterIconName } from '../src/design-system/icons.manifest.
 const publicDir = join(import.meta.dirname, '..', 'public')
 const force = process.argv.includes('--force')
 
+// Activity 9: the two layers of each washing gesture, drawn as hand outlines below.
+const handPoses = {
+  Palms: { label: 'Palmas', top: 'translate(0 -420) rotate(180) scale(0.9)' },
+  Back: { label: 'Dorso', top: 'translate(10 -40) scale(-1 1)' },
+  BetweenFingers: { label: 'Entre los dedos', top: 'rotate(25) scale(-1 1)' },
+  Fingertips: { label: 'Yemas', top: 'translate(0 -150) rotate(180) scale(0.7)' },
+  Thumbs: { label: 'Pulgares', top: 'translate(-110 -110) rotate(120) scale(0.7)' },
+  Nails: { label: 'Uñas', top: 'translate(0 -130) rotate(180) scale(0.6)' },
+  Wrists: { label: 'Muñecas', top: 'translate(20 -30) rotate(-90) scale(0.8)' },
+} as const
+type HandPose = keyof typeof handPoses
+type HandPoseAssetId = `hands${HandPose}Base` | `hands${HandPose}Top`
+
+const handPosePlaceholders = Object.fromEntries(
+  Object.entries(handPoses).flatMap(([pose, { label }]) => [
+    [`hands${pose}Base`, { shape: 'rounded', color: '#e3b896', label: `${label} · mano de abajo` }],
+    [`hands${pose}Top`, { shape: 'rounded', color: '#d49a73', label: `${label} · mano de arriba` }],
+  ]),
+) as Record<HandPoseAssetId, Placeholder>
+
 const placeholders: Record<AssetId | RasterIconName, Placeholder> = {
+  ...handPosePlaceholders,
   addressFormBackground: { shape: 'rect', color: '#d9d4c7', label: 'Fondo · Forma de tratamiento' },
   facadeBackground: { shape: 'rect', color: '#e8c9a0', label: 'Fondo · Fachada del restaurante' },
   diningRoomBackground: { shape: 'rect', color: '#c9d8c5', label: 'Fondo · Salón comedor' },
@@ -29,6 +50,7 @@ const placeholders: Record<AssetId | RasterIconName, Placeholder> = {
   davidStanding: { shape: 'rounded', color: '#4f7a5a', label: 'David · De pie' },
   davidDiningRoom: { shape: 'rounded', color: '#4f7a5a', label: 'David · Medio cuerpo, salón comedor' },
   davidSeated: { shape: 'rounded', color: '#4f7a5a', label: 'David · Sentado' },
+  cardPaper: { shape: 'rounded', color: '#f6f0e3', label: 'Tarjeta en blanco' },
   cardOscar: { shape: 'rounded', color: '#8fa9c9', label: 'Óscar' },
   cardLaura: { shape: 'rounded', color: '#c98fb4', label: 'Laura' },
   cardPablo: { shape: 'rounded', color: '#8fc9b0', label: 'Pablo' },
@@ -215,6 +237,25 @@ for (const [index, item] of securityCameras.videos.entries()) {
   }
 }
 rmSync(frameDir, { recursive: true, force: true })
+
+// Activity 9: a hand outline per layer, on a transparent background, so the top
+// hand is seen moving over the one underneath.
+function hand(fill: string): string {
+  const part = (x: number, y: number, w: number, h: number, extra = '') =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" ${extra}/>`
+  return `<g fill="${fill}" stroke="#6b4428" stroke-width="5">${part(-150, -150, 34, 120, 'transform="rotate(-35 -75 -60)"')}${part(-72, -300, 34, 160)}${part(-36, -322, 34, 180)}${part(2, -305, 34, 165)}${part(38, -270, 34, 130)}<rect x="-80" y="-180" width="160" height="200" rx="50"/></g>`
+}
+for (const [pose, { label, top }] of Object.entries(handPoses)) {
+  for (const layer of ['Base', 'Top'] as const) {
+    const { path, width, height } = assets[`hands${pose}${layer}` as AssetId]
+    const drawing =
+      layer === 'Base'
+        ? `<g transform="translate(${width / 2} ${height})">${hand('#e3b896')}</g>`
+        : `<g transform="translate(${width / 2} ${height})"><g transform="${top}">${hand('#d49a73')}</g></g>`
+    const caption = textLines([`${label} · mano de ${layer === 'Base' ? 'abajo' : 'arriba'}`], layer === 'Base' ? 20 : width - 20, 40, 24, '#5b6b73', layer === 'Base' ? 'start' : 'end')
+    if (await drawPng(path, width, height, drawing + caption)) drawn += 1
+  }
+}
 
 const created = await generatePlaceholders({
   publicDir,

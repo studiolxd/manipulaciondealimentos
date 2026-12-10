@@ -641,6 +641,46 @@ export const tokenDocs = [
     "description": "Between the message and the button that closes the panel."
   },
   {
+    "name": "--slxd-gesture-arrow-color",
+    "path": "gesture-arrow.color",
+    "layer": "component",
+    "family": "color",
+    "type": "color",
+    "value": "#c2410c",
+    "reference": "{color.action.close.background}",
+    "description": null
+  },
+  {
+    "name": "--slxd-gesture-arrow-duration",
+    "path": "gesture-arrow.duration",
+    "layer": "component",
+    "family": "motion",
+    "type": "duration",
+    "value": "1600ms",
+    "reference": "{motion.duration.guide-loop}",
+    "description": "One turn or one bounce."
+  },
+  {
+    "name": "--slxd-gesture-cursor-fill",
+    "path": "gesture-cursor.fill",
+    "layer": "component",
+    "family": "color",
+    "type": "color",
+    "value": "#ffffff",
+    "reference": "{color.surface.default}",
+    "description": null
+  },
+  {
+    "name": "--slxd-gesture-cursor-stroke",
+    "path": "gesture-cursor.stroke",
+    "layer": "component",
+    "family": "color",
+    "type": "color",
+    "value": "#14262e",
+    "reference": "{color.border.ink}",
+    "description": null
+  },
+  {
     "name": "--slxd-hand-washing-gap",
     "path": "hand-washing.gap",
     "layer": "component",
@@ -781,6 +821,26 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-hand-washing-guide-duration",
+    "path": "hand-washing.guide-duration",
+    "layer": "component",
+    "family": "motion",
+    "type": "duration",
+    "value": "1600ms",
+    "reference": "{motion.duration.guide-loop}",
+    "description": null
+  },
+  {
+    "name": "--slxd-hand-washing-hand-duration",
+    "path": "hand-washing.hand-duration",
+    "layer": "component",
+    "family": "motion",
+    "type": "duration",
+    "value": "120ms",
+    "reference": "{motion.duration.press}",
+    "description": "The top hand catching up with the pointer."
+  },
+  {
     "name": "--slxd-heading-font-family",
     "path": "heading.font-family",
     "layer": "component",
@@ -891,6 +951,16 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-heading-size-title",
+    "path": "heading.size.title",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "max(160px, calc(28px / var(--slxd-stage-scale)))",
+    "reference": "{font.size.title}",
+    "description": null
+  },
+  {
     "name": "--slxd-heading-overlay-text",
     "path": "heading.overlay.text",
     "layer": "component",
@@ -906,18 +976,8 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#638156",
+    "value": "#5f8d49",
     "reference": "{color.text.title}",
-    "description": null
-  },
-  {
-    "name": "--slxd-heading-title-line-height",
-    "path": "heading.title.line-height",
-    "layer": "component",
-    "family": "typography",
-    "type": "number",
-    "value": "1.1",
-    "reference": "{font.line-height.tight}",
     "description": null
   },
   {
@@ -1308,6 +1368,36 @@ export const tokenDocs = [
     "type": "color",
     "value": "#14262e",
     "reference": "{color.border.ink}",
+    "description": null
+  },
+  {
+    "name": "--slxd-id-card-paper-padding-block",
+    "path": "id-card.paper-padding-block",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "40px",
+    "reference": "{space.lg}",
+    "description": "The same as a surface with padding md."
+  },
+  {
+    "name": "--slxd-id-card-paper-padding-inline",
+    "path": "id-card.paper-padding-inline",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "48px",
+    "reference": "{space.xl}",
+    "description": null
+  },
+  {
+    "name": "--slxd-id-card-paper-text",
+    "path": "id-card.paper-text",
+    "layer": "component",
+    "family": "color",
+    "type": "color",
+    "value": "#14262e",
+    "reference": "{color.text.default}",
     "description": null
   },
   {
@@ -3296,7 +3386,7 @@ export const tokenDocs = [
     "layer": "primitive",
     "family": "color",
     "type": "color",
-    "value": "#638156",
+    "value": "#5f8d49",
     "reference": null,
     "description": "Sage green three steps darker than 300: the title of the welcome screen."
   },
@@ -3501,6 +3591,16 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-primitive-duration-1600",
+    "path": "primitive.duration.1600",
+    "layer": "primitive",
+    "family": "motion",
+    "type": "duration",
+    "value": "1600ms",
+    "reference": null,
+    "description": null
+  },
+  {
     "name": "--slxd-primitive-duration-2500",
     "path": "primitive.duration.2500",
     "layer": "primitive",
@@ -3547,6 +3647,16 @@ export const tokenDocs = [
     "family": "motion",
     "type": "cubicBezier",
     "value": "cubic-bezier(0.42, 0, 1, 1)",
+    "reference": null,
+    "description": null
+  },
+  {
+    "name": "--slxd-primitive-easing-linear",
+    "path": "primitive.easing.linear",
+    "layer": "primitive",
+    "family": "motion",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0, 0, 1, 1)",
     "reference": null,
     "description": null
   },
@@ -4181,6 +4291,16 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-primitive-font-size-160",
+    "path": "primitive.font.size.160",
+    "layer": "primitive",
+    "family": "typography",
+    "type": "dimension",
+    "value": "160px",
+    "reference": null,
+    "description": null
+  },
+  {
     "name": "--slxd-primitive-font-weight-400",
     "path": "primitive.font.weight.400",
     "layer": "primitive",
@@ -4346,7 +4466,7 @@ export const tokenDocs = [
     "layer": "semantic",
     "family": "color",
     "type": "color",
-    "value": "#638156",
+    "value": "#5f8d49",
     "reference": "{primitive.color.sage.600}",
     "description": "Title of the welcome screen, over the facade."
   },
@@ -4821,6 +4941,16 @@ export const tokenDocs = [
     "description": "One cycle of an animated icon, e.g. the device turning."
   },
   {
+    "name": "--slxd-motion-duration-guide-loop",
+    "path": "motion.duration.guide-loop",
+    "layer": "semantic",
+    "family": "motion",
+    "type": "duration",
+    "value": "1600ms",
+    "reference": "{primitive.duration.1600}",
+    "description": "One cycle of a gesture guide: an arrow that turns or bounces, or the example cursor."
+  },
+  {
     "name": "--slxd-motion-easing-standard",
     "path": "motion.easing.standard",
     "layer": "semantic",
@@ -4849,6 +4979,16 @@ export const tokenDocs = [
     "value": "cubic-bezier(0.42, 0, 1, 1)",
     "reference": "{primitive.easing.ease-in}",
     "description": null
+  },
+  {
+    "name": "--slxd-motion-easing-linear",
+    "path": "motion.easing.linear",
+    "layer": "semantic",
+    "family": "motion",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0, 0, 1, 1)",
+    "reference": "{primitive.easing.linear}",
+    "description": "Constant speed, for things that loop, such as a turning arrow."
   },
   {
     "name": "--slxd-radius-sm",
@@ -5409,6 +5549,16 @@ export const tokenDocs = [
     "value": "max(44px, calc(15px / var(--slxd-stage-scale)))",
     "reference": "max({primitive.font.size.44}, calc({primitive.screen.text-min} / var(--slxd-stage-scale)))",
     "description": "YES / NO answers placed over a scene."
+  },
+  {
+    "name": "--slxd-font-size-title",
+    "path": "font.size.title",
+    "layer": "semantic",
+    "family": "typography",
+    "type": "dimension",
+    "value": "max(160px, calc(28px / var(--slxd-stage-scale)))",
+    "reference": "max({primitive.font.size.160}, calc({primitive.screen.title-min} / var(--slxd-stage-scale)))",
+    "description": "Title of the welcome screen: larger than any other heading."
   },
   {
     "name": "--slxd-font-weight-regular",

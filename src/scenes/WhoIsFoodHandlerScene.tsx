@@ -24,6 +24,7 @@ interface Answer {
 const ACTIVITY_ID = 'who-is-food-handler'
 // Cards peeking out of the stack behind the current one.
 const STACK_PEEK = 2
+const paper = image('cardPaper')
 
 function toItem(card: PersonCard): SwipeSorterItem {
   return {
@@ -37,6 +38,7 @@ function toItem(card: PersonCard): SwipeSorterItem {
         company={card.company}
         description={card.description}
         portrait={image(card.portrait)}
+        paper={paper}
       />
     ),
   }

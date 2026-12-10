@@ -1,0 +1,45 @@
+.arrow {
+  display: block;
+}
+
+.arrow[data-motion='horizontal'] {
+  rotate: 90deg;
+}
+
+.line {
+  fill: none;
+  stroke: var(--slxd-gesture-arrow-color);
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.head {
+  fill: var(--slxd-gesture-arrow-color);
+}
+
+.arrow[data-motion='circle'] {
+  animation: turn var(--slxd-gesture-arrow-duration) var(--slxd-motion-easing-linear) infinite;
+}
+
+.arrow[data-motion='vertical'],
+.arrow[data-motion='horizontal'] {
+  animation: bounce var(--slxd-gesture-arrow-duration) var(--slxd-motion-easing-standard) infinite;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes bounce {
+  50% {
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    animation: none !important;
+  }
+}

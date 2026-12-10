@@ -227,7 +227,7 @@ export const uniformCheck = {
 export const uniformConclusion = {
   heading: 'Vestuario: conclusión de la revisión',
   backgroundAlt:
-    'El vestuario del personal: tres filas de taquillas al fondo, un banco corrido delante, un perchero a la izquierda y un cartel en la pared derecha, junto a la puerta.',
+    'El vestuario del personal: un bloque de taquillas de madera de tres filas al fondo, a la izquierda un banco, un perchero con una chaqueta y un paragüero, y a la derecha un cartel en la pared, junto a la puerta.',
   davidAlt: 'David, de pie junto a la puerta.',
   speech: [
     'La ropa de calle no sirve como ropa de trabajo: acumula polvo, suciedad y microorganismos. El uniforme debe estar limpio al empezar la jornada, usarse solo para trabajar, cambiarse si se mancha y guardarse separado de la ropa de calle.',

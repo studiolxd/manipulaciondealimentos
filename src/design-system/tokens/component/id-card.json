@@ -23,6 +23,19 @@
     "avatar-border-color": {
       "$type": "color",
       "$value": "{color.border.ink}"
+    },
+    "paper-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "The same as a surface with padding md."
+    },
+    "paper-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.xl}"
+    },
+    "paper-text": {
+      "$type": "color",
+      "$value": "{color.text.default}"
     }
   }
 }

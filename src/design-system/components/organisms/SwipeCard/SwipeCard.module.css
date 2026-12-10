@@ -20,15 +20,20 @@
 }
 
 /* Keyboard focus, as on buttons: no ring; the card rises, its outline doubles
-   and its shadow grows. `translate` composes with the swipe `transform`. */
+   and its shadow grows. `translate` composes with the swipe `transform`. Only
+   while the keyboard is in use (data-keyboard): the card takes the focus by
+   itself, and mouse users would see it too. */
 .card:focus-visible {
   outline: none;
   box-shadow: none;
+}
+
+.card[data-keyboard]:focus-visible {
   translate: 0 calc(var(--slxd-swipe-card-focus-lift) * -1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card:focus-visible {
+  .card[data-keyboard]:focus-visible {
     translate: none;
   }
 }
@@ -45,7 +50,7 @@
   pointer-events: none;
 }
 
-.card:focus-visible .focus {
+.card[data-keyboard]:focus-visible .focus {
   display: block;
 }
 

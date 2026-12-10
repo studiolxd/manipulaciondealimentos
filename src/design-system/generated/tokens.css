@@ -13,7 +13,7 @@
   --slxd-primitive-color-petrol-alpha-94: rgba(20, 38, 46, 0.94);
   --slxd-primitive-color-sand-300: #d6cdb8;
   --slxd-primitive-color-sage-300: #bcd8a8; /** Sage green: buttons. */
-  --slxd-primitive-color-sage-600: #638156; /** Sage green three steps darker than 300: the title of the welcome screen. */
+  --slxd-primitive-color-sage-600: #5f8d49; /** Sage green three steps darker than 300: the title of the welcome screen. */
   --slxd-primitive-color-mint-300: #a6f0d3; /** Mint: buttons and accent screens. */
   --slxd-primitive-color-mint-600: #1f9e74;
   --slxd-primitive-color-mint-800: #0f5c45;
@@ -34,11 +34,13 @@
   --slxd-primitive-duration-450: 450ms;
   --slxd-primitive-duration-600: 600ms;
   --slxd-primitive-duration-1000: 1000ms;
+  --slxd-primitive-duration-1600: 1600ms;
   --slxd-primitive-duration-2500: 2500ms;
   --slxd-primitive-duration-3200: 3200ms;
   --slxd-primitive-easing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --slxd-primitive-easing-ease-out: cubic-bezier(0, 0, 0.58, 1);
   --slxd-primitive-easing-ease-in: cubic-bezier(0.42, 0, 1, 1);
+  --slxd-primitive-easing-linear: cubic-bezier(0, 0, 1, 1);
   --slxd-primitive-radius-16: 16px;
   --slxd-primitive-radius-32: 32px;
   --slxd-primitive-radius-40: 40px;
@@ -101,6 +103,7 @@
   --slxd-primitive-font-size-88: 88px;
   --slxd-primitive-font-size-94: 94px;
   --slxd-primitive-font-size-104: 104px;
+  --slxd-primitive-font-size-160: 160px;
   --slxd-primitive-font-weight-400: 400;
   --slxd-primitive-font-weight-500: 500;
   --slxd-primitive-font-weight-600: 600;
@@ -166,9 +169,11 @@
   --slxd-motion-duration-typewriter-char: var(--slxd-primitive-duration-28);
   --slxd-motion-duration-typewriter-pause: var(--slxd-primitive-duration-450); /** Pause after each sentence. */
   --slxd-motion-duration-icon-loop: var(--slxd-primitive-duration-3200); /** One cycle of an animated icon, e.g. the device turning. */
+  --slxd-motion-duration-guide-loop: var(--slxd-primitive-duration-1600); /** One cycle of a gesture guide: an arrow that turns or bounces, or the example cursor. */
   --slxd-motion-easing-standard: var(--slxd-primitive-easing-ease-in-out);
   --slxd-motion-easing-enter: var(--slxd-primitive-easing-ease-out);
   --slxd-motion-easing-exit: var(--slxd-primitive-easing-ease-in);
+  --slxd-motion-easing-linear: var(--slxd-primitive-easing-linear); /** Constant speed, for things that loop, such as a turning arrow. */
   --slxd-radius-sm: var(--slxd-primitive-radius-16);
   --slxd-radius-md: var(--slxd-primitive-radius-32);
   --slxd-radius-lg: var(--slxd-primitive-radius-40);
@@ -224,6 +229,7 @@
   --slxd-font-size-system-body: var(--slxd-primitive-font-size-18); /** Messages outside the stage, in real pixels. */
   --slxd-font-size-panel-title: max(var(--slxd-primitive-font-size-54), calc(var(--slxd-primitive-screen-heading-min) / var(--slxd-stage-scale))); /** Title of a small panel, e.g. the settings. */
   --slxd-font-size-choice: max(var(--slxd-primitive-font-size-44), calc(var(--slxd-primitive-screen-text-min) / var(--slxd-stage-scale))); /** YES / NO answers placed over a scene. */
+  --slxd-font-size-title: max(var(--slxd-primitive-font-size-160), calc(var(--slxd-primitive-screen-title-min) / var(--slxd-stage-scale))); /** Title of the welcome screen: larger than any other heading. */
   --slxd-font-weight-regular: var(--slxd-primitive-font-weight-400);
   --slxd-font-weight-bold: var(--slxd-primitive-font-weight-700);
   --slxd-font-weight-display: var(--slxd-primitive-font-weight-400); /** Display family: labels. Momo Trust Display has a single weight, 400. */
@@ -300,6 +306,10 @@
   --slxd-dialog-action-space: var(--slxd-space-4xl); /** Room at the bottom for the close button. */
   --slxd-feedback-panel-gap: var(--slxd-space-md);
   --slxd-feedback-panel-action-gap: var(--slxd-space-lg); /** Between the message and the button that closes the panel. */
+  --slxd-gesture-arrow-color: var(--slxd-color-action-close-background);
+  --slxd-gesture-arrow-duration: var(--slxd-motion-duration-guide-loop); /** One turn or one bounce. */
+  --slxd-gesture-cursor-fill: var(--slxd-color-surface-default);
+  --slxd-gesture-cursor-stroke: var(--slxd-color-border-ink);
   --slxd-hand-washing-gap: var(--slxd-space-sm);
   --slxd-hand-washing-item-gap: var(--slxd-space-xs);
   --slxd-hand-washing-radius: var(--slxd-radius-md);
@@ -314,6 +324,8 @@
   --slxd-hand-washing-done-text: var(--slxd-color-text-positive);
   --slxd-hand-washing-droplet-size: var(--slxd-space-xl);
   --slxd-hand-washing-droplet-background: var(--slxd-color-action-primary-background);
+  --slxd-hand-washing-guide-duration: var(--slxd-motion-duration-guide-loop);
+  --slxd-hand-washing-hand-duration: var(--slxd-motion-duration-press); /** The top hand catching up with the pointer. */
   --slxd-heading-font-family: var(--slxd-font-family-display);
   --slxd-heading-font-weight: var(--slxd-font-weight-display-strong);
   --slxd-heading-letter-spacing: var(--slxd-font-letter-spacing-caps);
@@ -325,9 +337,9 @@
   --slxd-heading-size-subheading: var(--slxd-font-size-subheading);
   --slxd-heading-size-system: var(--slxd-font-size-system-heading);
   --slxd-heading-size-panel: var(--slxd-font-size-panel-title);
+  --slxd-heading-size-title: var(--slxd-font-size-title);
   --slxd-heading-overlay-text: var(--slxd-color-text-inverse);
   --slxd-heading-title-text: var(--slxd-color-text-title);
-  --slxd-heading-title-line-height: var(--slxd-font-line-height-tight);
   --slxd-heading-panel-letter-spacing: var(--slxd-font-letter-spacing-tight);
   --slxd-heading-panel-first-letter-spacing: var(--slxd-font-letter-spacing-close);
   --slxd-hotspot-match-gap: var(--slxd-space-sm);
@@ -367,6 +379,9 @@
   --slxd-id-card-avatar-radius: var(--slxd-radius-full);
   --slxd-id-card-avatar-border-width: var(--slxd-border-width-outline);
   --slxd-id-card-avatar-border-color: var(--slxd-color-border-ink);
+  --slxd-id-card-paper-padding-block: var(--slxd-space-lg); /** The same as a surface with padding md. */
+  --slxd-id-card-paper-padding-inline: var(--slxd-space-xl);
+  --slxd-id-card-paper-text: var(--slxd-color-text-default);
   --slxd-inline-alert-gap: var(--slxd-space-xs);
   --slxd-label-font-family: var(--slxd-font-family-display);
   --slxd-label-font-weight: var(--slxd-font-weight-display);

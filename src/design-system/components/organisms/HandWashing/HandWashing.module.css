@@ -153,3 +153,137 @@
 .zones > li[data-done] {
   color: var(--slxd-hand-washing-done-text);
 }
+
+/* A washing gesture: the hand underneath, and on top the one that follows the pointer. */
+.pose {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.topHand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition-duration: var(--slxd-hand-washing-hand-duration);
+  transition-property: translate;
+  transition-timing-function: var(--slxd-motion-easing-enter);
+  pointer-events: none;
+}
+
+/* The arrow that shows the gesture, in a corner of the hands. */
+.guide {
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+/* The example cursor, from the middle of the hands, moving the top hand with it. */
+.cursor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.topHand[data-demo='circle'],
+.cursor[data-demo='circle'] {
+  animation: demo-circle var(--slxd-hand-washing-guide-duration) var(--slxd-motion-easing-linear) 2;
+}
+
+.topHand[data-demo='vertical'],
+.cursor[data-demo='vertical'] {
+  animation: demo-vertical var(--slxd-hand-washing-guide-duration) var(--slxd-motion-easing-linear) 2;
+}
+
+.topHand[data-demo='horizontal'],
+.cursor[data-demo='horizontal'] {
+  animation: demo-horizontal var(--slxd-hand-washing-guide-duration) var(--slxd-motion-easing-linear) 2;
+}
+
+/* A circle of 60px, clockwise like the arrow, in twelve straight pieces. */
+@keyframes demo-circle {
+  0%,
+  100% {
+    translate: 60px 0;
+  }
+
+  8.33% {
+    translate: 52px 30px;
+  }
+
+  16.67% {
+    translate: 30px 52px;
+  }
+
+  25% {
+    translate: 0 60px;
+  }
+
+  33.33% {
+    translate: -30px 52px;
+  }
+
+  41.67% {
+    translate: -52px 30px;
+  }
+
+  50% {
+    translate: -60px 0;
+  }
+
+  58.33% {
+    translate: -52px -30px;
+  }
+
+  66.67% {
+    translate: -30px -52px;
+  }
+
+  75% {
+    translate: 0 -60px;
+  }
+
+  83.33% {
+    translate: 30px -52px;
+  }
+
+  91.67% {
+    translate: 52px -30px;
+  }
+}
+
+@keyframes demo-vertical {
+  25% {
+    translate: 0 -60px;
+  }
+
+  75% {
+    translate: 0 60px;
+  }
+}
+
+@keyframes demo-horizontal {
+  25% {
+    translate: -60px 0;
+  }
+
+  75% {
+    translate: 60px 0;
+  }
+}
+
+/* With reduced motion there is no example cursor and the top hand does not glide. */
+@media (prefers-reduced-motion: reduce) {
+  .topHand {
+    animation: none !important;
+    transition: none;
+  }
+
+  .cursor {
+    display: none;
+  }
+}

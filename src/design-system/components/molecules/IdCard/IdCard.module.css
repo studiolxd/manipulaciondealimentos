@@ -9,6 +9,17 @@
   text-align: center;
 }
 
+/* The card drawn by an image, with no outline or shadow of the interface: it
+   is an object of the scene. */
+.card[data-paper] {
+  box-sizing: border-box;
+  padding-block: var(--slxd-id-card-paper-padding-block);
+  padding-inline: var(--slxd-id-card-paper-padding-inline);
+  background-image: var(--id-card-paper);
+  background-size: 100% 100%;
+  color: var(--slxd-id-card-paper-text);
+}
+
 /* Round avatar with the ink outline of the interface. */
 .avatar {
   flex: none;

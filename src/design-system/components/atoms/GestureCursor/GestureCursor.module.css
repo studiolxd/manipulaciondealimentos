@@ -1,0 +1,10 @@
+.cursor {
+  display: block;
+}
+
+.cursor path {
+  fill: var(--slxd-gesture-cursor-fill);
+  stroke: var(--slxd-gesture-cursor-stroke);
+  stroke-linejoin: round;
+  stroke-width: 3;
+}

@@ -1,0 +1,13 @@
+{
+  "gesture-cursor": {
+    "$description": "The mouse pointer of a gesture example (GestureCursor).",
+    "fill": {
+      "$type": "color",
+      "$value": "{color.surface.default}"
+    },
+    "stroke": {
+      "$type": "color",
+      "$value": "{color.border.ink}"
+    }
+  }
+}

@@ -36,6 +36,10 @@
       "icon-loop": {
         "$value": "{primitive.duration.3200}",
         "$description": "One cycle of an animated icon, e.g. the device turning."
+      },
+      "guide-loop": {
+        "$value": "{primitive.duration.1600}",
+        "$description": "One cycle of a gesture guide: an arrow that turns or bounces, or the example cursor."
       }
     },
     "easing": {
@@ -48,6 +52,10 @@
       },
       "exit": {
         "$value": "{primitive.easing.ease-in}"
+      },
+      "linear": {
+        "$value": "{primitive.easing.linear}",
+        "$description": "Constant speed, for things that loop, such as a turning arrow."
       }
     }
   }

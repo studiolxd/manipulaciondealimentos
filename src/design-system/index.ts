@@ -30,6 +30,8 @@ export { Positioned } from './components/layout/Positioned/Positioned'
 
 // Atoms
 export { Button } from './components/atoms/Button/Button'
+export { GestureArrow, type GestureMotion } from './components/atoms/GestureArrow/GestureArrow'
+export { GestureCursor } from './components/atoms/GestureCursor/GestureCursor'
 export { Heading } from './components/atoms/Heading/Heading'
 export { Icon, type IconName, type IconTone } from './components/atoms/Icon/Icon'
 export { Image } from './components/atoms/Image/Image'

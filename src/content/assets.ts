@@ -20,6 +20,9 @@ export const assets = {
   davidDiningRoom: { path: 'assets/characters/david-dining-room.png', width: 988, height: 1200 },
   davidSeated: { path: 'assets/characters/david-seated.png', width: 720, height: 640 },
   // Activity 2: portraits on the ID cards, head to chest, in work uniform.
+  // The blank card the portraits and texts go on: the proportions of the card
+  // in the activity (620 × 700) and corners that end up with its radius (32).
+  cardPaper: { path: 'assets/cards/paper.png', width: 853, height: 963 },
   cardOscar: { path: 'assets/cards/oscar.png', width: 800, height: 800 },
   cardLaura: { path: 'assets/cards/laura.png', width: 800, height: 800 },
   cardPablo: { path: 'assets/cards/pablo.png', width: 800, height: 800 },
@@ -41,6 +44,24 @@ export const assets = {
   kitchenSinkBackground: { path: 'assets/backgrounds/kitchen-sink.png', width: 1920, height: 1080 },
   washingHands: { path: 'assets/objects/washing-hands.png', width: 740, height: 440 },
   soapDispenser: { path: 'assets/objects/soap-dispenser.png', width: 140, height: 220 },
+  // Activity 9: each washing gesture in two layers, the hand underneath and the
+  // one on top that follows the pointer. The same width as washingHands; the top
+  // layer is taller, its forearm going on below the bottom edge so that it is
+  // never seen cut when the hand moves up (120 px more than the hands).
+  handsPalmsBase: { path: 'assets/objects/hands/palms-base.png', width: 740, height: 440 },
+  handsPalmsTop: { path: 'assets/objects/hands/palms-top.png', width: 740, height: 560 },
+  handsBackBase: { path: 'assets/objects/hands/back-base.png', width: 740, height: 440 },
+  handsBackTop: { path: 'assets/objects/hands/back-top.png', width: 740, height: 560 },
+  handsBetweenFingersBase: { path: 'assets/objects/hands/between-fingers-base.png', width: 740, height: 440 },
+  handsBetweenFingersTop: { path: 'assets/objects/hands/between-fingers-top.png', width: 740, height: 560 },
+  handsFingertipsBase: { path: 'assets/objects/hands/fingertips-base.png', width: 740, height: 440 },
+  handsFingertipsTop: { path: 'assets/objects/hands/fingertips-top.png', width: 740, height: 560 },
+  handsThumbsBase: { path: 'assets/objects/hands/thumbs-base.png', width: 740, height: 440 },
+  handsThumbsTop: { path: 'assets/objects/hands/thumbs-top.png', width: 740, height: 560 },
+  handsNailsBase: { path: 'assets/objects/hands/nails-base.png', width: 740, height: 440 },
+  handsNailsTop: { path: 'assets/objects/hands/nails-top.png', width: 740, height: 560 },
+  handsWristsBase: { path: 'assets/objects/hands/wrists-base.png', width: 740, height: 440 },
+  handsWristsTop: { path: 'assets/objects/hands/wrists-top.png', width: 740, height: 560 },
   paperTowel: { path: 'assets/objects/paper-towel.png', width: 160, height: 200 },
   washSituation1: { path: 'assets/pictograms/wash-situation-1.png', width: 400, height: 400 },
   washSituation2: { path: 'assets/pictograms/wash-situation-2.png', width: 400, height: 400 },

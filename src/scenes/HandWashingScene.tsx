@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { AssetId } from '../content/assets'
 import { image } from '../content/images'
 import { handWashing as activity } from '../content/handWashing'
 import { ActivityScene, Button, HandWashing, Positioned, Surface, Text } from '../design-system'
@@ -6,6 +7,22 @@ import { useGame } from '../game/game'
 import { xapi } from '../game/tracking'
 
 const ACTIVITY_ID = 'hand-washing'
+
+const pose = (base: AssetId, top: AssetId) => ({ base: image(base), top: image(top) })
+// The two layers of each gesture: rubbing (step 3, the same as the palms) and
+// the parts of step 4, in the order of activity.zones.
+const poses = {
+  rub: pose('handsPalmsBase', 'handsPalmsTop'),
+  zones: [
+    pose('handsPalmsBase', 'handsPalmsTop'),
+    pose('handsBackBase', 'handsBackTop'),
+    pose('handsBetweenFingersBase', 'handsBetweenFingersTop'),
+    pose('handsFingertipsBase', 'handsFingertipsTop'),
+    pose('handsThumbsBase', 'handsThumbsTop'),
+    pose('handsNailsBase', 'handsNailsTop'),
+    pose('handsWristsBase', 'handsWristsTop'),
+  ],
+}
 // How long the feedback of a step stays on screen.
 const TOAST_MS = 1800
 
@@ -54,7 +71,7 @@ export function HandWashingScene() {
       onPlayStart={() => xapi.activityAttempted(ACTIVITY_ID, activity.title)}
     >
       <HandWashing
-        images={{ hands: image('washingHands'), soap: image('soapDispenser'), towel: image('paperTowel') }}
+        images={{ hands: image('washingHands'), soap: image('soapDispenser'), towel: image('paperTowel'), poses }}
         labels={{
           checklistTitle: activity.checklistTitle,
           steps: activity.steps,
@@ -67,6 +84,7 @@ export function HandWashingScene() {
           towel: activity.towel,
           seconds: activity.seconds,
           zone: activity.zone,
+          wrongMotion: activity.wrongMotion,
         }}
         onStepDone={(index) => show('positive', activity.stepFeedback[index])}
         onWrongOrder={() => {

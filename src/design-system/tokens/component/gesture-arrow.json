@@ -1,0 +1,14 @@
+{
+  "gesture-arrow": {
+    "$description": "The arrow that shows which gesture to make with the pointer (GestureArrow).",
+    "color": {
+      "$type": "color",
+      "$value": "{color.action.close.background}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.guide-loop}",
+      "$description": "One turn or one bounce."
+    }
+  }
+}

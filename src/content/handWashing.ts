@@ -36,15 +36,18 @@ export const handWashing = {
     'Arrastra de nuevo las manos hasta el grifo y mantén pulsado hasta que desaparezca toda la espuma.',
     'Coge una toalla de papel y frótala sobre las manos de arriba abajo hasta que queden secas.',
   ],
+  // The gesture of each part: circle, up and down (vertical) or side to side (horizontal).
   zones: [
-    { label: 'Palmas', hint: 'Haz círculos amplios con ambas manos enfrentadas.' },
-    { label: 'Dorso', hint: 'Mueve una mano de arriba abajo sobre la otra, con los dedos entrelazados.' },
-    { label: 'Espacios entre los dedos', hint: 'Haz zigzag entre los dedos.' },
-    { label: 'Yemas', hint: 'Haz pequeños círculos con las puntas de los dedos sobre la palma contraria.' },
-    { label: 'Pulgares', hint: 'Gira alrededor del pulgar con la otra mano.' },
-    { label: 'Uñas', hint: 'Frota las uñas contra la palma contraria.' },
-    { label: 'Muñecas', hint: 'Haz círculos alrededor de la muñeca.' },
-  ],
+    { label: 'Palmas', hint: 'Haz círculos amplios con ambas manos enfrentadas.', motion: 'circle' },
+    { label: 'Dorso', hint: 'Mueve una mano de arriba abajo sobre la otra, con los dedos entrelazados.', motion: 'vertical' },
+    { label: 'Espacios entre los dedos', hint: 'Haz zigzag entre los dedos, de lado a lado.', motion: 'horizontal' },
+    { label: 'Yemas', hint: 'Haz pequeños círculos con las puntas de los dedos sobre la palma contraria.', motion: 'circle' },
+    { label: 'Pulgares', hint: 'Gira alrededor del pulgar con la otra mano.', motion: 'circle' },
+    { label: 'Uñas', hint: 'Frota las uñas contra la palma contraria, de lado a lado.', motion: 'horizontal' },
+    { label: 'Muñecas', hint: 'Haz círculos alrededor de la muñeca.', motion: 'circle' },
+  ] as const,
+  /** When the pointer moves over the hands but not with the gesture of the step. */
+  wrongMotion: 'Ese no es el movimiento: fíjate en la flecha y en el cursor de ejemplo.',
   // Accessible names; with the keyboard, pressing an object stands for its gesture.
   hands: 'Manos. Con el teclado, pulsa Intro para frotarlas.',
   tap: 'Grifo. Con el teclado, pulsa Intro para abrirlo y mojar las manos.',
