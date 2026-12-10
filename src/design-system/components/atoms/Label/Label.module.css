@@ -21,15 +21,11 @@
   color: var(--slxd-label-inverse-text);
 }
 
-/* In the HUD row there is no band behind it: a chip with its own background,
-   as tall as the HUD buttons. */
+/* In the HUD row: only the text, as tall as the HUD buttons so it lines up
+   with them. */
 .label[data-size='hud'] {
   display: inline-flex;
   align-items: center;
   height: var(--slxd-label-hud-height);
-  padding-inline: var(--slxd-label-hud-padding-inline);
-  border: var(--slxd-label-hud-border-width) solid var(--slxd-label-hud-border-color);
-  border-radius: var(--slxd-label-hud-radius);
-  background: var(--slxd-label-hud-background);
   color: var(--slxd-label-hud-text);
 }

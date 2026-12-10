@@ -2,7 +2,6 @@ import { useAutoFocus } from '@studiolxd/tramoya'
 import { useEffect, useId, useRef } from 'react'
 import { playSound } from '../../../sounds'
 import { Button } from '../../atoms/Button/Button'
-import { Icon } from '../../atoms/Icon/Icon'
 import { Surface } from '../../atoms/Surface/Surface'
 import { Text } from '../../atoms/Text/Text'
 import styles from './FeedbackPanel.module.css'
@@ -21,7 +20,7 @@ interface FeedbackPanelProps {
   onClose: () => void
 }
 
-// Surface + Icon + Text + Button: the result of an answer as a modal panel. Its
+// Surface + Text + Button: the result of an answer as a modal panel. Its
 // outline and shadow take the result's colour, so it shows before it is read.
 // It sounds right or wrong as it appears. The button takes the focus; Escape also closes it. The caller puts it over a
 // backdrop and makes the rest inert.
@@ -54,18 +53,15 @@ export function FeedbackPanel({ feedback, closeLabel, onClose }: FeedbackPanelPr
         if (event.key === 'Escape') onClose()
       }}
     >
-      <div className={styles.result}>
-        <Icon name={feedback.tone === 'positive' ? 'correct' : 'incorrect'} size="md" />
-        <div>
-          {feedback.title && (
-            <Text as="strong" weight="bold" id={titleId}>
-              {feedback.title}
-            </Text>
-          )}
-          <Text size="body-sm" id={messageId}>
-            {feedback.message}
+      <div>
+        {feedback.title && (
+          <Text as="strong" weight="bold" id={titleId}>
+            {feedback.title}
           </Text>
-        </div>
+        )}
+        <Text size="body-sm" id={messageId}>
+          {feedback.message}
+        </Text>
       </div>
       <Button ref={buttonRef} onClick={onClose}>
         {closeLabel}

@@ -4,9 +4,3 @@
   gap: var(--slxd-feedback-panel-action-gap);
   align-items: center;
 }
-
-.result {
-  display: flex;
-  gap: var(--slxd-feedback-panel-gap);
-  align-items: center;
-}

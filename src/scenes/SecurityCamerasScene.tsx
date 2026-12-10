@@ -206,7 +206,7 @@ export function SecurityCamerasScene() {
 
       {shown && (
         <Layer layer="dialog" backdrop>
-          <Positioned center="both" width={1300}>
+          <Positioned center="both" width={1100}>
             <FeedbackPanel feedback={shown.feedback} closeLabel={closeLabel} onClose={closeFeedback} />
           </Positioned>
         </Layer>

@@ -14,7 +14,7 @@ export interface Consequence {
 export const whoIsAffected = {
   heading: '¿A quién afecta?',
   backgroundAlt:
-    'La recepción del restaurante: un pequeño recibidor con una tablet encima, en una esquina del salón comedor. David está de pie frente a ti.',
+    'La recepción del restaurante, en una esquina del salón comedor: el mostrador con la caja y una tablet. David está de pie junto a él, frente a ti, con los brazos relajados.',
   davidAlt: 'David, de pie frente a ti.',
   title: '¿A quién afecta?',
   statement: [

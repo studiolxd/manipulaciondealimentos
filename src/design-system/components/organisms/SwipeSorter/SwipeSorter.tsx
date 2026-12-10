@@ -117,7 +117,7 @@ export function SwipeSorter({ item, upcoming = [], feedback, labels, done, ref, 
       )}
       {feedbackOpen && feedback && (
         <Layer layer="dialog" backdrop>
-          <Positioned center="both" width={1300}>
+          <Positioned center="both" width={1100}>
             <FeedbackPanel feedback={feedback} closeLabel={labels.continue} onClose={closeFeedback} />
           </Positioned>
         </Layer>

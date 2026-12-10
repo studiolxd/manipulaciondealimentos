@@ -24,10 +24,10 @@ export function CamerasConclusionScene() {
   )
 }
 
-// Scene 20
+// Scene 20. From here on David stands without pointing at the tablet, which is no longer used.
 export function DetectivesConclusionScene() {
   return (
-    <StandingDavidScene content={detectivesConclusion} background="receptionBackground" side="right" next="who-is-affected" />
+    <StandingDavidScene content={detectivesConclusion} background="receptionStandingBackground" side="right" next="who-is-affected" />
   )
 }
 
@@ -36,7 +36,7 @@ export function WhoIsAffectedConclusionScene() {
   return (
     <StandingDavidScene
       content={whoIsAffectedConclusion}
-      background="receptionBackground"
+      background="receptionStandingBackground"
       side="right"
       next="locker-room-intro"
     />

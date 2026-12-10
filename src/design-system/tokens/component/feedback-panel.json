@@ -1,9 +1,5 @@
 {
   "feedback-panel": {
-    "gap": {
-      "$type": "dimension",
-      "$value": "{space.md}"
-    },
     "action-gap": {
       "$type": "dimension",
       "$value": "{space.lg}",

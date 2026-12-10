@@ -147,7 +147,7 @@ export function WoundCareScene() {
           </Layer>
           {shown && (
             <Layer layer="dialog" backdrop>
-              <Positioned center="both" width={1300}>
+              <Positioned center="both" width={1100}>
                 <FeedbackPanel feedback={shown} closeLabel={last ? activity.finish : activity.next} onClose={closeFeedback} />
               </Positioned>
             </Layer>

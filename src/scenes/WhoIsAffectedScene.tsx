@@ -4,6 +4,7 @@ import { image } from '../content/images'
 import { whoIsAffected as activity, type Affected } from '../content/whoIsAffected'
 import { ActivityScene, Button, Label, OptionButtons, Positioned, SpeechBubble } from '../design-system'
 import { useGame } from '../game/game'
+import { useGoToSameBackground } from '../game/sameBackground'
 import { xapi } from '../game/tracking'
 
 const ACTIVITY_ID = 'who-is-affected'
@@ -15,7 +16,9 @@ const ACTIVITY_ID = 'who-is-affected'
 // "Probar de nuevo" (wrong) or "Siguiente" (right), which appear when the
 // bubble has shown all its text; the three buttons come back with the next try.
 export function WhoIsAffectedScene() {
-  const { sceneReady, goTo } = useGame()
+  const { sceneReady } = useGame()
+  // The conclusion has the same background: it follows without a fade.
+  const goToSameBackground = useGoToSameBackground()
   // Shuffled once per game load.
   const [deck] = useState(() => shuffle(activity.consequences))
   const [index, setIndex] = useState(0)
@@ -62,7 +65,7 @@ export function WhoIsAffectedScene() {
   return (
     <ActivityScene
       heading={activity.heading}
-      background={image('receptionBackground')}
+      background={image('receptionStandingBackground')}
       backgroundAlt={activity.backgroundAlt}
       ready={sceneReady}
       title={activity.title}
@@ -107,7 +110,7 @@ export function WhoIsAffectedScene() {
             {activity.retry}
           </Button>
         ) : last ? (
-          <Button claimFocus advance onClick={() => goTo('who-is-affected-conclusion')}>
+          <Button claimFocus advance onClick={() => goToSameBackground('who-is-affected-conclusion')}>
             {activity.finish}
           </Button>
         ) : (

@@ -24,7 +24,7 @@ interface StandingDavidSceneProps {
 export function StandingDavidScene({ content, background, side, next }: StandingDavidSceneProps) {
   const { sceneReady, goTo, text } = useGame()
   // The reception art already has David in it: no cut-out over it, and the bubble goes in the free space on the left.
-  const inBackground = background === 'receptionBackground'
+  const inBackground = background === 'receptionBackground' || background === 'receptionStandingBackground'
   const character = inBackground
     ? undefined
     : side === 'right'

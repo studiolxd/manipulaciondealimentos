@@ -163,7 +163,7 @@ export const kitchenDetectives = {
 export const detectivesConclusion = {
   heading: 'Recepción: conclusión de detectives de la cocina',
   backgroundAlt:
-    'La recepción del restaurante: un pequeño recibidor con una tablet encima, en una esquina del salón comedor. David está de pie frente a ti.',
+    'La recepción del restaurante, en una esquina del salón comedor: el mostrador con la caja y una tablet. David está de pie junto a él, frente a ti, con los brazos relajados.',
   davidAlt: 'David, de pie frente a ti.',
   speech: [
     'Esas 8 reglas resumen todo lo que un manipulador de alimentos debe hacer para garantizar la seguridad de lo que sirve. Y no son normas aisladas: cada una responde a un peligro real que puede afectar a la salud del consumidor.',

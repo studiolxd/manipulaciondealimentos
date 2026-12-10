@@ -621,16 +621,6 @@ export const tokenDocs = [
     "description": "Room at the bottom for the close button."
   },
   {
-    "name": "--slxd-feedback-panel-gap",
-    "path": "feedback-panel.gap",
-    "layer": "component",
-    "family": "spacing",
-    "type": "dimension",
-    "value": "32px",
-    "reference": "{space.md}",
-    "description": null
-  },
-  {
     "name": "--slxd-feedback-panel-action-gap",
     "path": "feedback-panel.action-gap",
     "layer": "component",
@@ -1481,36 +1471,6 @@ export const tokenDocs = [
     "description": null
   },
   {
-    "name": "--slxd-label-hud-padding-inline",
-    "path": "label.hud.padding-inline",
-    "layer": "component",
-    "family": "spacing",
-    "type": "dimension",
-    "value": "16px",
-    "reference": "{space.xs}",
-    "description": null
-  },
-  {
-    "name": "--slxd-label-hud-radius",
-    "path": "label.hud.radius",
-    "layer": "component",
-    "family": "shape",
-    "type": "dimension",
-    "value": "16px",
-    "reference": "{radius.sm}",
-    "description": null
-  },
-  {
-    "name": "--slxd-label-hud-background",
-    "path": "label.hud.background",
-    "layer": "component",
-    "family": "color",
-    "type": "color",
-    "value": "#ffffff",
-    "reference": "{color.surface.default}",
-    "description": null
-  },
-  {
     "name": "--slxd-label-hud-text",
     "path": "label.hud.text",
     "layer": "component",
@@ -1518,26 +1478,6 @@ export const tokenDocs = [
     "type": "color",
     "value": "#14262e",
     "reference": "{color.text.default}",
-    "description": null
-  },
-  {
-    "name": "--slxd-label-hud-border-width",
-    "path": "label.hud.border-width",
-    "layer": "component",
-    "family": "shape",
-    "type": "dimension",
-    "value": "calc(3px / var(--slxd-stage-scale))",
-    "reference": "{border-width.outline}",
-    "description": null
-  },
-  {
-    "name": "--slxd-label-hud-border-color",
-    "path": "label.hud.border-color",
-    "layer": "component",
-    "family": "color",
-    "type": "color",
-    "value": "#14262e",
-    "reference": "{color.border.ink}",
     "description": null
   },
   {
