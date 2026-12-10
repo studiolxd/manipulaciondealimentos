@@ -2,16 +2,16 @@ import { useState } from 'react'
 import { image } from '../content/images'
 import { welcome } from '../content/scenes'
 import { ui } from '../content/ui'
-import { Button, Dialog, Heading, Layer, Positioned, SceneFrame, Switch } from '../design-system'
+import { Button, Layer, Positioned, SceneFrame } from '../design-system'
 import { useGame } from '../game/game'
-import { useSettings } from '../game/settings'
+import { SettingsDialog } from '../game/SettingsDialog'
 
 // Title screen on every load: begins the game, or continues it when the LMS
 // has progress from a previous session. Settings (voice-overs, sound effects)
-// open from here.
+// open from here with a labelled button; on the other scenes, from the
+// settings button in the HUD row (see SceneHost).
 export function WelcomeScene() {
   const { sceneReady, paused, hasProgress, start } = useGame()
-  const { settings, setSetting } = useSettings()
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
@@ -38,21 +38,7 @@ export function WelcomeScene() {
           </Positioned>
         </Layer>
       )}
-      {settingsOpen && (
-        <Layer layer="dialog" backdrop>
-          <Positioned center="both" width={900}>
-            <Dialog label={ui.settings.title} closeLabel={ui.settings.close} closeInCorner onClose={() => setSettingsOpen(false)}>
-              <Heading level={2} variant="panel">{ui.settings.title}</Heading>
-              <Switch label={ui.settings.voice} checked={settings.voice} onChange={(on) => setSetting('voice', on)} />
-              <Switch
-                label={ui.settings.effects}
-                checked={settings.effects}
-                onChange={(on) => setSetting('effects', on)}
-              />
-            </Dialog>
-          </Positioned>
-        </Layer>
-      )}
+      {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
     </SceneFrame>
   )
 }

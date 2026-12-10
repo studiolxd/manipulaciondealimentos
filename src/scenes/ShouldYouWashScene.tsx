@@ -78,7 +78,7 @@ export function ShouldYouWashScene() {
         openLabel: activity.openStatement,
         closeLabel: activity.closeStatement,
       }}
-      hudEnd={<Label size="hud" tone="inverse">{activity.progress(index + 1, situations.length)}</Label>}
+      hudEnd={<Label size="hud">{activity.progress(index + 1, situations.length)}</Label>}
       onPlayStart={() => xapi.activityAttempted(ACTIVITY_ID, activity.title)}
     >
       <Layer inert={shown !== null}>

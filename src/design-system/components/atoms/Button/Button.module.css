@@ -160,6 +160,9 @@
   --button-background: var(--slxd-button-icon-background);
   --button-text: var(--slxd-button-icon-text);
 
+  /* Centres the icon in both axes; as inline content it would sit on the text baseline, too low. */
+  display: grid;
+  place-items: center;
   width: var(--slxd-button-icon-size);
   min-height: 0;
   height: var(--slxd-button-icon-size);

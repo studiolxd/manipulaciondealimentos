@@ -25,7 +25,14 @@ type Story = StoryObj<typeof meta>
 export const Empty: Story = {}
 export const WithControls: Story = {
   args: {
-    start: <IconButton icon="statement" label="Ver el enunciado" onClick={fn()} />,
-    end: <Label tone="inverse">Tarjeta 3 de 11</Label>,
+    start: <IconButton icon="statement" label="Ver el enunciado" hud onClick={fn()} />,
+    end: <Label size="hud">Tarjeta 3 de 11</Label>,
+  },
+}
+// The game's own row: only the settings button, in the corner the others leave free.
+export const Settings: Story = {
+  args: {
+    end: <IconButton icon="settings" label="Ajustes" opensDialog hud onClick={fn()} />,
+    reserveCorner: false,
   },
 }

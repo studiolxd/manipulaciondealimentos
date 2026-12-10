@@ -93,7 +93,7 @@ export function WoundCareScene() {
       }}
       hudEnd={
         part === 'test' ? (
-          <Label size="hud" tone="inverse">
+          <Label size="hud">
             {activity.progress(index + 1, situations.length)}
           </Label>
         ) : undefined

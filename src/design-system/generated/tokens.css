@@ -356,12 +356,9 @@
   --slxd-hotspot-match-ghost-padding-inline: var(--slxd-space-sm);
   --slxd-hotspot-match-ghost-shadow-offset: var(--slxd-space-2xs);
   --slxd-hud-height: var(--slxd-size-hud-height);
+  --slxd-hud-inset-top: var(--slxd-space-xs); /** Distance from the top edge, so the controls do not touch it. */
   --slxd-hud-padding-inline: var(--slxd-space-xl);
   --slxd-hud-gap: var(--slxd-space-md);
-  --slxd-hud-background: var(--slxd-color-surface-glass);
-  --slxd-hud-blur: var(--slxd-blur-glass);
-  --slxd-hud-border-width: var(--slxd-border-width-outline);
-  --slxd-hud-border-color: var(--slxd-color-border-ink);
   --slxd-icon-size-sm: var(--slxd-size-icon-sm);
   --slxd-icon-size-md: var(--slxd-size-icon-md);
   --slxd-icon-size-lg: var(--slxd-size-icon-lg);
@@ -390,6 +387,13 @@
   --slxd-label-size-hud: var(--slxd-font-size-hud);
   --slxd-label-size-lg: var(--slxd-font-size-label-lg);
   --slxd-label-inverse-text: var(--slxd-color-text-inverse);
+  --slxd-label-hud-height: var(--slxd-size-target-hud);
+  --slxd-label-hud-padding-inline: var(--slxd-space-xs);
+  --slxd-label-hud-radius: var(--slxd-radius-sm);
+  --slxd-label-hud-background: var(--slxd-color-surface-default);
+  --slxd-label-hud-text: var(--slxd-color-text-default);
+  --slxd-label-hud-border-width: var(--slxd-border-width-outline);
+  --slxd-label-hud-border-color: var(--slxd-color-border-ink);
   --slxd-media-gallery-gap: var(--slxd-space-xl);
   --slxd-media-gallery-padding: var(--slxd-space-3xl);
   --slxd-media-tile-gap: var(--slxd-space-2xs);

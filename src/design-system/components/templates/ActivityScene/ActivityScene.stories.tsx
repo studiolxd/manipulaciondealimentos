@@ -23,7 +23,7 @@ const meta = {
       openLabel: 'Ver el enunciado',
       closeLabel: 'Cerrar el enunciado',
     },
-    hudEnd: <Label tone="inverse">Tarjeta 1 de 11</Label>,
+    hudEnd: <Label size="hud">Tarjeta 1 de 11</Label>,
     children: (
       <Positioned center="both" width={1200}>
         <NarrationBox>

@@ -75,7 +75,7 @@ export function WhoIsAffectedScene() {
       }}
       statementBox={{ top: 120, left: 40, width: 680, tail: 'right' }}
       startLabel={activity.start}
-      hudEnd={<Label size="hud" tone="inverse">{activity.progress(index + 1, deck.length)}</Label>}
+      hudEnd={<Label size="hud">{activity.progress(index + 1, deck.length)}</Label>}
       onPlayStart={() => xapi.activityAttempted(ACTIVITY_ID, activity.title)}
     >
       <Positioned top={120} left={40} width={680}>

@@ -29,6 +29,37 @@
     "inverse-text": {
       "$type": "color",
       "$value": "{color.text.inverse}"
+    },
+    "hud": {
+      "$description": "Counter in the HUD row: a chip with its own background, legible over any scene.",
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.target.hud}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.xs}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{color.surface.default}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.text.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.outline}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{color.border.ink}"
+      }
     }
   }
 }

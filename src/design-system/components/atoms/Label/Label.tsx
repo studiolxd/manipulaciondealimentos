@@ -3,7 +3,7 @@ import styles from './Label.module.css'
 
 interface LabelProps {
   size?: 'hud' | 'md' | 'lg'
-  /** `inverse` over dark backgrounds such as the HUD. */
+  /** `inverse` over dark backgrounds. The `hud` size brings its own light chip. */
   tone?: 'default' | 'inverse'
   children: ReactNode
 }

@@ -37,16 +37,18 @@ function Game() {
   // logo, except when development jumps straight to a scene.
   const [splash, setSplash] = useState(!tracking.inLms && initialScene === undefined)
   const paused = portrait || splash
+  // Voice-overs and typing wait while the settings are open; the stage stays usable for the dialog.
+  const [settingsOpen, setSettingsOpen] = useState(false)
   return (
     <DesignSystemProvider
       strings={designSystemStrings}
-      paused={paused}
+      paused={paused || settingsOpen}
       soundEffects={settings.effects}
       voiceOvers={settings.voice}
       voiceSync={voiceSync}
     >
       <GameProvider startScene={initialScene} paused={paused}>
-        <SceneHost />
+        <SceneHost settingsOpen={settingsOpen} onSettingsOpenChange={setSettingsOpen} />
         {portrait && <RotateDeviceScreen title={ui.rotateDevice.title} />}
         {splash && <SplashScreen onFinished={() => setSplash(false)} />}
       </GameProvider>

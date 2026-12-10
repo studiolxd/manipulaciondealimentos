@@ -8,14 +8,19 @@
   justify-content: space-between;
   width: 100%;
   height: var(--slxd-hud-height);
+  margin-top: var(--slxd-hud-inset-top);
   padding-inline: var(--slxd-hud-padding-inline);
-  border-bottom: var(--slxd-hud-border-width) solid var(--slxd-hud-border-color);
-  background: var(--slxd-hud-background);
-  backdrop-filter: blur(var(--slxd-hud-blur));
+  pointer-events: none;
 }
 
 .slot {
   display: flex;
   gap: var(--slxd-hud-gap);
   align-items: center;
+  pointer-events: auto;
+}
+
+/* Room for the settings button, which floats in the same row on every scene. */
+.slot[data-reserve-corner] {
+  margin-inline-end: calc(var(--slxd-button-icon-hud-size) + var(--slxd-hud-gap));
 }
