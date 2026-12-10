@@ -91,13 +91,13 @@ export function WhoIsAffectedScene() {
         />
       </Positioned>
 
-      {/* One above the other under the bubble, so a long feedback never runs under them.
-          While David gives the feedback they give way to "Probar de nuevo"
-          (wrong) or "Siguiente" (right), which appear once the bubble has shown
+      {/* In a row, centred at the bottom of the screen. While David gives the
+          feedback they give way to "Probar de nuevo" (wrong) or "Siguiente"
+          (right), in the same place, which appear once the bubble has shown
           all its text. */}
-      <Positioned bottom={56} centerAt={380}>
+      <Positioned bottom={110} center="x">
         {!result ? (
-          <OptionButtons stacked label={activity.optionsLabel} options={activity.options} onSelect={choose} />
+          <OptionButtons label={activity.optionsLabel} options={activity.options} onSelect={choose} />
         ) : !textShown ? null : !right ? (
           <Button
             claimFocus
