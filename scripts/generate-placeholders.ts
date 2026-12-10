@@ -101,6 +101,7 @@ const placeholders: Record<AssetId | RasterIconName, Placeholder> = {
   cameraThumbnail7: { shape: 'rect', color: '#2b3a40', label: 'Cámara 7' },
   cameraThumbnail8: { shape: 'rect', color: '#2b3a40', label: 'Cámara 8' },
   kitchenScene: { shape: 'rect', color: '#dfe6e9', label: 'Cocina profesional' },
+  kitchenSceneFixed: { shape: 'rect', color: '#e6efe9', label: 'Cocina profesional · reglas cumplidas' },
   worker1: { shape: 'rounded', color: '#9aa3b5', label: 'Trabajador 1' },
   worker1Hands: { shape: 'rect', color: '#c9b48f', label: 'Manos · trabajador 1' },
   worker1BeardProblem: { shape: 'rect', color: '#d64545', label: 'Barba larga' },

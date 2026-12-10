@@ -71,6 +71,7 @@
   --slxd-primitive-size-200: 200px;
   --slxd-primitive-size-240: 240px;
   --slxd-primitive-size-400: 400px;
+  --slxd-primitive-size-440: 440px;
   --slxd-primitive-size-560: 560px;
   --slxd-primitive-screen-target-min: 44px; /** Comfortable touch target (WCAG 2.5.5). */
   --slxd-primitive-screen-text-min: 15px;
@@ -213,6 +214,7 @@
   --slxd-size-hud-height: var(--slxd-primitive-size-64);
   --slxd-size-choice-min-width: var(--slxd-primitive-size-400); /** Minimum width of a choice option, so options line up. */
   --slxd-size-choice-list-width: var(--slxd-primitive-size-560); /** Width of a list of choices stacked one above the other. */
+  --slxd-size-choice-list-width-narrow: var(--slxd-primitive-size-440); /** A list of choices next to a large picture, which takes the rest of the width (HotspotMatch). */
   --slxd-size-choice-button-width: var(--slxd-primitive-size-160); /** Width of the YES / NO buttons, so both are the same size. */
   --slxd-font-family-display: var(--slxd-primitive-font-family-momo-trust-display); /** Titles, headings and controls (buttons, labels, stamps). */
   --slxd-font-family-body: var(--slxd-primitive-font-family-poppins); /** Prose: dialogues, narration, descriptions and feedback. */
@@ -289,7 +291,7 @@
   --slxd-button-option-padding-inline: var(--slxd-space-xs);
   --slxd-button-option-font-family: var(--slxd-font-family-body);
   --slxd-button-option-font-size: var(--slxd-font-size-small);
-  --slxd-button-option-font-weight: var(--slxd-font-weight-bold);
+  --slxd-button-option-font-weight: var(--slxd-font-weight-regular);
   --slxd-button-option-line-height: var(--slxd-font-line-height-snug);
   --slxd-button-icon-compact-size: var(--slxd-size-target-compact);
   --slxd-button-icon-close-background: var(--slxd-color-action-close-background);
@@ -343,9 +345,9 @@
   --slxd-heading-panel-letter-spacing: var(--slxd-font-letter-spacing-tight);
   --slxd-heading-panel-first-letter-spacing: var(--slxd-font-letter-spacing-close);
   --slxd-hotspot-match-gap: var(--slxd-space-sm);
-  --slxd-hotspot-match-padding: var(--slxd-space-sm);
+  --slxd-hotspot-match-padding: var(--slxd-space-2xs); /** Small, so the picture reaches close to the edges of the screen it is on. */
   --slxd-hotspot-match-item-gap: var(--slxd-space-2xs);
-  --slxd-hotspot-match-list-width: var(--slxd-size-choice-list-width); /** Width of the list, one item above the other. */
+  --slxd-hotspot-match-list-width: var(--slxd-size-choice-list-width-narrow); /** Width of the list, one item above the other: narrow, so the picture is as large as possible. */
   --slxd-hotspot-match-radius: var(--slxd-radius-md);
   --slxd-hotspot-match-border-width: var(--slxd-border-width-outline);
   --slxd-hotspot-match-border-color: var(--slxd-color-border-ink);
@@ -355,6 +357,8 @@
   --slxd-hotspot-match-ghost-padding-block: var(--slxd-space-xs);
   --slxd-hotspot-match-ghost-padding-inline: var(--slxd-space-sm);
   --slxd-hotspot-match-ghost-shadow-offset: var(--slxd-space-2xs);
+  --slxd-hotspot-match-reveal-duration: var(--slxd-motion-duration-scene-fade);
+  --slxd-hotspot-match-reveal-easing: var(--slxd-motion-easing-standard);
   --slxd-hud-height: var(--slxd-size-hud-height);
   --slxd-hud-inset-top: var(--slxd-space-xs); /** Distance from the top edge, so the controls do not touch it. */
   --slxd-hud-padding-inline: var(--slxd-space-xl);

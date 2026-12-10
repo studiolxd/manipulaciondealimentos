@@ -79,3 +79,23 @@
   translate: -50% -50%;
   pointer-events: none;
 }
+
+/* A part of the second picture over the first one: hidden until its point is
+   revealed, then it fades in. Decorative: the result is told by the feedback. */
+.reveal {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--slxd-hotspot-match-reveal-duration) var(--slxd-hotspot-match-reveal-easing);
+}
+
+.reveal[data-shown] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+}

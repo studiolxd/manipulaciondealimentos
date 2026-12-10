@@ -7,6 +7,7 @@ import {
   Button,
   FeedbackPanel,
   HotspotMatch,
+  Image,
   Layer,
   Positioned,
   TabletFrame,
@@ -20,7 +21,8 @@ const ACTIVITY_ID = 'kitchen-detectives'
 // Scenes 18 and 19 (activity 4): on the tablet, the 8 basic rules on the left
 // and a kitchen on the right with 8 hidden points. Each rule is dropped (or
 // picked and placed) on the point where it is broken; every attempt gets its
-// feedback, and a placed rule goes back to the list marked as right.
+// feedback, and a placed rule goes back to the list marked as right while its
+// point of the kitchen fades into the same place with the rule kept.
 export function KitchenDetectivesScene() {
   const { sceneReady, goTo } = useGame()
   const [placed, setPlaced] = useState<string[]>([])
@@ -64,9 +66,16 @@ export function KitchenDetectivesScene() {
   return (
     <ActivityScene
       heading={activity.heading}
-      background={image('counterTopBackground')}
+      background={image('receptionBackground')}
       backgroundAlt={activity.backgroundAlt}
       ready={sceneReady}
+      statementBox={{ top: 120, left: 40, width: 680, tail: 'right' }}
+      // The tablet is on screen from the title on, as in the security cameras; the activity goes on its screen.
+      underlay={
+        <Positioned top={0} left={0} width={1920} height={1080}>
+          <Image source={image('tabletFrameImage')} alt="" fit="cover" />
+        </Positioned>
+      }
       title={activity.title}
       statement={{
         speaker: 'David',
@@ -77,8 +86,9 @@ export function KitchenDetectivesScene() {
       }}
       onPlayStart={() => xapi.activityAttempted(ACTIVITY_ID, activity.title)}
     >
-      <Positioned top={130} left={40} width={1840} height={930}>
-        <TabletFrame>
+      {/* On the screen of the tablet drawn in the image. */}
+      <Positioned top={80} left={183} width={1558} height={918}>
+        <TabletFrame bare>
           <HotspotMatch
             listLabel={activity.listLabel}
             instructions={activity.instructions}
@@ -87,13 +97,16 @@ export function KitchenDetectivesScene() {
             image={image('kitchenScene')}
             imageAlt={activity.imageAlt}
             spots={activity.rules.map((rule) => rule.spot)}
+            revealImage={image('kitchenSceneFixed')}
+            revealed={activity.rules.filter((rule) => placed.includes(rule.id)).map((rule) => rule.spot.id)}
             onAttempt={attempt}
           />
         </TabletFrame>
       </Positioned>
 
       {allPlaced && !shown && (
-        <Positioned bottom={24} center="x">
+        // On the tablet's screen, under the activity, not on its bezel.
+        <Positioned bottom={96} center="x">
           <Button claimFocus advance onClick={() => goTo('detectives-conclusion')}>
             {activity.next}
           </Button>

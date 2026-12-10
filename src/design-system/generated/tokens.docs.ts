@@ -476,8 +476,8 @@ export const tokenDocs = [
     "layer": "component",
     "family": "typography",
     "type": "fontWeight",
-    "value": "700",
-    "reference": "{font.weight.bold}",
+    "value": "400",
+    "reference": "{font.weight.regular}",
     "description": null
   },
   {
@@ -1016,9 +1016,9 @@ export const tokenDocs = [
     "layer": "component",
     "family": "spacing",
     "type": "dimension",
-    "value": "24px",
-    "reference": "{space.sm}",
-    "description": null
+    "value": "8px",
+    "reference": "{space.2xs}",
+    "description": "Small, so the picture reaches close to the edges of the screen it is on."
   },
   {
     "name": "--slxd-hotspot-match-item-gap",
@@ -1036,9 +1036,9 @@ export const tokenDocs = [
     "layer": "component",
     "family": "spacing",
     "type": "dimension",
-    "value": "560px",
-    "reference": "{size.choice.list-width}",
-    "description": "Width of the list, one item above the other."
+    "value": "440px",
+    "reference": "{size.choice.list-width-narrow}",
+    "description": "Width of the list, one item above the other: narrow, so the picture is as large as possible."
   },
   {
     "name": "--slxd-hotspot-match-radius",
@@ -1128,6 +1128,26 @@ export const tokenDocs = [
     "type": "dimension",
     "value": "8px",
     "reference": "{space.2xs}",
+    "description": null
+  },
+  {
+    "name": "--slxd-hotspot-match-reveal-duration",
+    "path": "hotspot-match.reveal.duration",
+    "layer": "component",
+    "family": "motion",
+    "type": "duration",
+    "value": "600ms",
+    "reference": "{motion.duration.scene-fade}",
+    "description": null
+  },
+  {
+    "name": "--slxd-hotspot-match-reveal-easing",
+    "path": "hotspot-match.reveal.easing",
+    "layer": "component",
+    "family": "motion",
+    "type": "cubicBezier",
+    "value": "cubic-bezier(0.42, 0, 0.58, 1)",
+    "reference": "{motion.easing.standard}",
     "description": null
   },
   {
@@ -4011,6 +4031,16 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-primitive-size-440",
+    "path": "primitive.size.440",
+    "layer": "primitive",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "440px",
+    "reference": null,
+    "description": null
+  },
+  {
     "name": "--slxd-primitive-size-560",
     "path": "primitive.size.560",
     "layer": "primitive",
@@ -5429,6 +5459,16 @@ export const tokenDocs = [
     "value": "560px",
     "reference": "{primitive.size.560}",
     "description": "Width of a list of choices stacked one above the other."
+  },
+  {
+    "name": "--slxd-size-choice-list-width-narrow",
+    "path": "size.choice.list-width-narrow",
+    "layer": "semantic",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "440px",
+    "reference": "{primitive.size.440}",
+    "description": "A list of choices next to a large picture, which takes the rest of the width (HotspotMatch)."
   },
   {
     "name": "--slxd-size-choice-button-width",

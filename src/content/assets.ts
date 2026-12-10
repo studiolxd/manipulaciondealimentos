@@ -96,6 +96,8 @@ export const assets = {
   cameraThumbnail8: { path: 'assets/cameras/thumbnail-8.png', width: 480, height: 270 },
   // Activity 4: the kitchen with the 8 broken rules (points in kitchenDetectives.ts).
   kitchenScene: { path: 'assets/kitchen/kitchen.png', width: 1600, height: 1000 },
+  // The same kitchen with the 8 rules kept: each point shows its part of it once its rule is placed.
+  kitchenSceneFixed: { path: 'assets/kitchen/kitchen-fixed.png', width: 1600, height: 1000 },
   // Activity 8: workers, their hands and a layer for each state of each element (uniformCheck.ts).
   worker1: { path: 'assets/uniform/worker1.png', width: 420, height: 1000 },
   worker1Hands: { path: 'assets/uniform/worker1-hands.png', width: 1200, height: 600 },

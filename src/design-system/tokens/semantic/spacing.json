@@ -105,6 +105,10 @@
         "$value": "{primitive.size.560}",
         "$description": "Width of a list of choices stacked one above the other."
       },
+      "list-width-narrow": {
+        "$value": "{primitive.size.440}",
+        "$description": "A list of choices next to a large picture, which takes the rest of the width (HotspotMatch)."
+      },
       "button-width": {
         "$value": "{primitive.size.160}",
         "$description": "Width of the YES / NO buttons, so both are the same size."

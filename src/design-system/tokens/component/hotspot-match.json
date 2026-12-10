@@ -7,7 +7,8 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.2xs}",
+      "$description": "Small, so the picture reaches close to the edges of the screen it is on."
     },
     "item-gap": {
       "$type": "dimension",
@@ -15,8 +16,8 @@
     },
     "list-width": {
       "$type": "dimension",
-      "$value": "{size.choice.list-width}",
-      "$description": "Width of the list, one item above the other."
+      "$value": "{size.choice.list-width-narrow}",
+      "$description": "Width of the list, one item above the other: narrow, so the picture is as large as possible."
     },
     "radius": {
       "$type": "dimension",
@@ -53,6 +54,17 @@
     "ghost-shadow-offset": {
       "$type": "dimension",
       "$value": "{space.2xs}"
+    },
+    "reveal": {
+      "$description": "A revealed point fading in its part of the second picture.",
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.scene-fade}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
     }
   }
 }

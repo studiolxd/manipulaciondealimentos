@@ -71,7 +71,7 @@ export {
   type FigureSpot,
   type FigureZoom,
 } from './components/organisms/HotspotFigure/HotspotFigure'
-export { HotspotMatch, type Hotspot, type MatchItem } from './components/organisms/HotspotMatch/HotspotMatch'
+export { HotspotMatch, type Hotspot, type MatchItem, type PictureArea } from './components/organisms/HotspotMatch/HotspotMatch'
 export { HandWashing, type HandWashingLabels } from './components/organisms/HandWashing/HandWashing'
 export { WoundCare, type WoundCareLabels } from './components/organisms/WoundCare/WoundCare'
 export { Notebook, type NotebookBlock } from './components/organisms/Notebook/Notebook'

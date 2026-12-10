@@ -11,15 +11,24 @@ export interface MatchItem {
   label: string
 }
 
-/** A hidden point of the picture, in the picture's own pixels. */
-export interface Hotspot {
-  id: string
-  /** Accessible name: what is there, for those who cannot see the picture. */
-  label: string
+/** A rectangle of the picture, in the picture's own pixels. */
+export interface PictureArea {
   x: number
   y: number
   width: number
   height: number
+}
+
+/** A hidden point of the picture, in the picture's own pixels. */
+export interface Hotspot extends PictureArea {
+  id: string
+  /** Accessible name: what is there, for those who cannot see the picture. */
+  label: string
+  /**
+   * What changes in `revealImage` once the point is revealed, when it is not
+   * the point's own box (e.g. two rectangles around a detail that is close to another).
+   */
+  reveal?: PictureArea[]
 }
 
 interface HotspotMatchProps {
@@ -31,6 +40,13 @@ interface HotspotMatchProps {
   image: ImageSource
   imageAlt: string
   spots: Hotspot[]
+  /**
+   * The same picture with every point changed (e.g. the problem solved), as
+   * large as `image`. Each revealed point fades in its part of it.
+   */
+  revealImage?: ImageSource
+  /** Points whose part of `revealImage` is shown. */
+  revealed?: readonly string[]
   /** How to play without dragging, read by screen readers. */
   instructions: string
   /** An item was dropped on a point (spotId), or on the picture away from any point (null). */
@@ -50,7 +66,18 @@ const DRAG_THRESHOLD = 8
 // Buttons + Image: match each item of the list to a hidden point of a picture.
 // Drag an item onto the picture, or (keyboard, single tap) pick an item and
 // then a point; the points are invisible until they have the focus.
-export function HotspotMatch({ listLabel, items, done, image, imageAlt, spots, instructions, onAttempt }: HotspotMatchProps) {
+export function HotspotMatch({
+  listLabel,
+  items,
+  done,
+  image,
+  imageAlt,
+  spots,
+  revealImage,
+  revealed = [],
+  instructions,
+  onAttempt,
+}: HotspotMatchProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const pictureRef = useRef<HTMLDivElement>(null)
   const [selected, setSelected] = useState<string | null>(null)
@@ -162,6 +189,22 @@ export function HotspotMatch({ listLabel, items, done, image, imageAlt, spots, i
 
       <div ref={pictureRef} className={styles.picture} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
         <Image source={image} alt={imageAlt} fit="cover" />
+        {/* The whole second picture under a clip per area: it lines up with the first one at any size. */}
+        {revealImage &&
+          spots.flatMap((spot) =>
+            (spot.reveal ?? [spot]).map((area, index) => (
+              <div
+                key={`${spot.id}-${index}`}
+                className={styles.reveal}
+                data-shown={revealed.includes(spot.id) || undefined}
+                style={{
+                  clipPath: `inset(${(area.y / image.height) * 100}% ${(1 - (area.x + area.width) / image.width) * 100}% ${(1 - (area.y + area.height) / image.height) * 100}% ${(area.x / image.width) * 100}%)`,
+                }}
+              >
+                <Image source={revealImage} alt="" fit="cover" />
+              </div>
+            )),
+          )}
         {spots.map((spot) => (
           <div
             key={spot.id}
@@ -191,7 +234,7 @@ export function HotspotMatch({ listLabel, items, done, image, imageAlt, spots, i
 
       {drag && dragged && (
         <div className={styles.ghost} style={{ left: drag.x, top: drag.y }} aria-hidden="true">
-          <Text size="small" weight="bold">
+          <Text size="small">
             {dragged.label}
           </Text>
         </div>
