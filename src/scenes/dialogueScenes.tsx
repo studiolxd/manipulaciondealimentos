@@ -45,24 +45,24 @@ export function WhoIsAffectedConclusionScene() {
 
 // Scene 24: David by the door of the changing room.
 export function LockerRoomIntroScene() {
-  return <StandingDavidScene content={lockerRoom1} background="lockerRoomBackground" side="right" next="locker-room-hygiene" />
+  return <StandingDavidScene content={lockerRoom1} background="lockerRoomDavidRightBackground" next="locker-room-hygiene" />
 }
 
-// Scene 25: David on the left, so he can point at the poster on the right.
+// Scene 25: David on the left, pointing at the poster on the right.
 export function LockerRoomHygieneScene() {
-  return <StandingDavidScene content={lockerRoom2} background="lockerRoomBackground" side="left" next="health-poster" />
+  return <StandingDavidScene content={lockerRoom2} background="lockerRoomDavidPointingBackground" next="health-poster" />
 }
 
 // Scene 27
 export function LockerRoomConclusionScene() {
   return (
-    <StandingDavidScene content={lockerRoomConclusion} background="lockerRoomBackground" side="right" next="uniform-check" />
+    <StandingDavidScene content={lockerRoomConclusion} background="lockerRoomDavidRightBackground" next="uniform-check" />
   )
 }
 
 // Scene 34
 export function UniformConclusionScene() {
-  return <StandingDavidScene content={uniformConclusion} background="lockerRoomBackground" side="right" next="hand-washing" />
+  return <StandingDavidScene content={uniformConclusion} background="lockerRoomDavidRightBackground" next="hand-washing" />
 }
 
 // Scene 37: David by the kitchen sink.

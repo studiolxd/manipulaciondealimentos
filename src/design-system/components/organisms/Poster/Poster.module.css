@@ -1,9 +1,25 @@
 .poster {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: var(--slxd-poster-gap);
   width: 100%;
   height: 100%;
+}
+
+.withArtwork {
+  position: relative;
+  overflow: hidden;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+}
+
+/* Positioned after the artwork, so the text paints over it. */
+.withArtwork > :not(.artwork) {
+  position: relative;
 }
 
 .lead {
@@ -14,12 +30,10 @@
   text-align: center;
 }
 
-.columns {
-  display: grid;
-  flex: 1;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--slxd-poster-column-gap);
-  min-height: 0;
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--slxd-poster-section-gap);
 }
 
 .section {
@@ -28,27 +42,54 @@
   gap: var(--slxd-poster-paragraph-gap);
 }
 
-.tags {
+.sectionTitle {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--slxd-poster-tag-gap);
+  gap: var(--slxd-poster-paragraph-gap);
+  align-items: center;
+}
+
+.sectionIcon {
+  flex: none;
+  width: var(--slxd-poster-icon-size);
+  height: var(--slxd-poster-icon-size);
+}
+
+.tags {
   margin: 0;
   padding: 0;
   list-style: none;
+  column-gap: var(--slxd-poster-tag-gap);
+  columns: 2;
 }
 
+/* Each sign with a dot, in two columns that flow on their own (top to bottom,
+   then the next column): a sign of two lines does not open a gap beside it, so
+   every sign is the same distance from the next. */
 .tag {
-  padding-block: var(--slxd-poster-tag-padding-block);
-  padding-inline: var(--slxd-poster-tag-padding-inline);
-  border: var(--slxd-poster-border-width) solid var(--slxd-poster-border-color);
+  display: flex;
+  gap: var(--slxd-poster-tag-gap);
+  align-items: flex-start;
+  margin-block-end: var(--slxd-poster-tag-row-gap);
+  break-inside: avoid;
+
+  /* The size of the item text, so that 1lh below is one of its lines. */
+  font-size: var(--slxd-font-size-small);
+}
+
+.tag::before {
+  content: '';
+  flex: none;
+  margin-block-start: calc((1lh - var(--slxd-poster-dot-size)) / 2);
+  width: var(--slxd-poster-dot-size);
+  height: var(--slxd-poster-dot-size);
   border-radius: var(--slxd-poster-radius-full);
-  background: var(--slxd-poster-tag-background);
+  background: var(--slxd-poster-dot-background);
 }
 
 .steps {
   display: flex;
   flex-direction: column;
-  gap: var(--slxd-poster-paragraph-gap);
+  gap: var(--slxd-poster-tag-row-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -58,8 +99,11 @@
 .step {
   display: flex;
   gap: var(--slxd-poster-paragraph-gap);
-  align-items: center;
+  align-items: flex-start;
   counter-increment: step;
+
+  /* The size of the step text, so that 1lh below is one of its lines. */
+  font-size: var(--slxd-font-size-small);
 }
 
 .step::before {
@@ -67,13 +111,14 @@
   display: grid;
   flex: none;
   place-items: center;
+  margin-block-start: calc((1lh - var(--slxd-poster-step-size)) / 2);
   width: var(--slxd-poster-step-size);
   height: var(--slxd-poster-step-size);
   border-radius: var(--slxd-poster-radius-full);
   background: var(--slxd-poster-step-background);
   color: var(--slxd-poster-step-text);
   font-family: var(--slxd-font-family-display);
-  font-size: var(--slxd-font-size-body-sm);
+  font-size: var(--slxd-font-size-small);
 }
 
 .footer {

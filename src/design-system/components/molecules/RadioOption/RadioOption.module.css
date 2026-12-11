@@ -21,7 +21,7 @@
   box-shadow: 0 0 0 var(--slxd-stage-focus-ring-width) var(--slxd-stage-focus-ring-inner);
 }
 
-/* The visible radio: an ink circle that fills with mint when chosen. */
+/* The visible radio: an ink circle that fills with green when chosen. */
 .mark {
   flex: none;
   width: var(--slxd-radio-option-mark-size);

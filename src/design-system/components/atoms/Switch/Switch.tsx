@@ -9,7 +9,7 @@ interface SwitchProps {
 }
 
 // On / off setting: the name and a track with a thumb, in the style of the
-// buttons (ink outline and hard shadow; mint when on). The whole row is one
+// buttons (ink outline and hard shadow; sage green when on). The whole row is one
 // control, so the name is also its accessible name.
 export function Switch({ label, checked, onChange }: SwitchProps) {
   return (

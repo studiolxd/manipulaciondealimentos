@@ -16,7 +16,7 @@ Para que la interfaz se separe de cualquier fondo combina tres recursos:
    bocadillos, cola del bocadillo, botones de SÍ / NO y carnés.
 2. **Sombra firme** (`--slxd-shadow-raised`): corta, sin difuminar y del mismo color de tinta que el contorno, como
    una pieza pegada sobre la escena. La llevan tarjetas, bocadillos, diálogos y paneles.
-3. **Contraste de temperatura:** el mundo es cálido y el color de acción es frío (menta), así que nunca se
+3. **Contraste de temperatura:** el mundo es cálido y el color de acción es un verde salvia frío, así que nunca se
    confunde con la madera o el sol.
 
 ## Paleta de la interfaz
@@ -25,9 +25,20 @@ Para que la interfaz se separe de cualquier fondo combina tres recursos:
 | --- | --- | --- |
 | Tinta | `#14262E` | Contornos, texto, sombra de los botones, HUD y narración |
 | Blanco | `#FFFFFF` | Bocadillos, diálogos, feedback y paneles claros; texto sobre tinta y títulos sobre la escena |
-| Menta | `#A6F0D3` | Botón principal (con texto de tinta); la selección, en menta oscuro `#1F9E74` |
-| Verde | `#15803D` | Acierto y botón SÍ |
-| Rojo | `#B91C1C` | Error y botón NO |
+| Salvia | `#BCD8A8` | Botón principal (con texto de tinta) |
+| Oliva | `#485340` | Título de la portada, textos e iconos de acento, la selección y los puntos del cartel |
+| Gris salvia | `#C9CFC5` | Bordes suaves |
+
+La paleta del curso son estos cuatro colores: tinta, salvia y dos derivados de la salvia (gris salvia: un 80 % menos
+de saturación y brillo al 81 %; oliva: brillo × 0,382). Fuera de ella quedan solo los colores con función propia:
+
+| Color | Valor | Uso |
+| --- | --- | --- |
+| Verde | `#15803D` | Acierto |
+| Rojo | `#B91C1C` | Error |
+| Verde grisáceo | `#4F7D5C` | Botón SÍ |
+| Rojo grisáceo | `#9B4B4B` | Botón NO |
+| Naranja | `#C2410C` | Botón de cerrar una ventana |
 
 ## Elementos
 
@@ -36,7 +47,7 @@ Para que la interfaz se separe de cualquier fondo combina tres recursos:
 | **Bocadillo** | Blanco opaco, contorno de tinta, cola contorneada que apunta a quien habla. |
 | **Narración** | Panel de tinta con texto blanco, sin cola: la voz del narrador, distinta de la de los personajes. |
 | **HUD** | Franja de tinta semitransparente con desenfoque del fondo (cristal) y contorno inferior. |
-| **Botones** | Sólidos, con contorno de tinta, el radio de los campos de texto y una sombra firme del color del contorno. Al pasar el ratón suben y la sombra crece; al pulsarlos bajan sobre la sombra, que desaparece. Principal en menta, secundario en blanco, SÍ / NO en verde y rojo con texto blanco, sin flechas. |
+| **Botones** | Sólidos, con contorno de tinta, el radio de los campos de texto y una sombra firme del color del contorno. Al pasar el ratón suben y la sombra crece; al pulsarlos bajan sobre la sombra, que desaparece. Principal en salvia, secundario en blanco, SÍ / NO en verde y rojo con texto blanco, sin flechas. |
 | **Feedback** | Panel blanco con contorno y sombra en verde o rojo, icono y botón «Continuar», sobre un velo blanco translúcido que cubre el escenario. El resultado se ve antes de leerlo, y la actividad espera a que se cierre. |
 | **Pila de carnés** | Los dos carnés siguientes asoman por encima del actual, cada uno un poco más arriba y más pequeño. Al cerrar el feedback, la pila avanza: el siguiente baja a primer plano y los de detrás suben un puesto. |
 | **Carnés al deslizarlos** | El contorno y la sombra pasan a verde hacia el SÍ (derecha) y a rojo hacia el NO (izquierda), poco a poco según se arrastra. |

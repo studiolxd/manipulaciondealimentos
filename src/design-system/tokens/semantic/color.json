@@ -16,11 +16,11 @@
         "$value": "{primitive.color.red.700}"
       },
       "accent": {
-        "$value": "{primitive.color.mint.800}",
-        "$description": "Dark mint, legible on light surfaces (e.g. accent icons)."
+        "$value": "{primitive.color.sage.800}",
+        "$description": "Dark olive, legible on light surfaces (e.g. accent icons)."
       },
       "title": {
-        "$value": "{primitive.color.sage.600}",
+        "$value": "{primitive.color.sage.800}",
         "$description": "Title of the welcome screen, over the facade."
       }
     },
@@ -68,14 +68,14 @@
         "$value": "{primitive.color.transparent}"
       },
       "subtle": {
-        "$value": "{primitive.color.sand.300}"
+        "$value": "{primitive.color.sage.grey-300}"
       },
       "ink": {
         "$value": "{primitive.color.petrol.900}",
         "$description": "Outline that separates the interface from the scene."
       },
       "selected": {
-        "$value": "{primitive.color.mint.600}"
+        "$value": "{primitive.color.sage.800}"
       }
     },
     "action": {

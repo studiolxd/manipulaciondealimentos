@@ -48,7 +48,7 @@
     "mark-inset": {
       "$type": "dimension",
       "$value": "{space.3xs}",
-      "$description": "White ring between the outline and the mint dot of a chosen answer."
+      "$description": "White ring between the outline and the green dot of a chosen answer."
     },
     "mark-checked": {
       "$type": "color",

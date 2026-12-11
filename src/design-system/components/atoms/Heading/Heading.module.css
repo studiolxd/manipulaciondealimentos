@@ -47,6 +47,14 @@
   text-transform: none;
 }
 
+.heading[data-variant='notice'] {
+  font-size: var(--slxd-heading-size-notice);
+}
+
+.heading[data-variant='section'] {
+  font-size: var(--slxd-heading-size-section);
+}
+
 .heading[data-variant='system'] {
   font-size: var(--slxd-heading-size-system);
 }

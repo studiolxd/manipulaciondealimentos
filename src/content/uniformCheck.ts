@@ -1,6 +1,7 @@
 import type { GenderedText } from '@studiolxd/tramoya'
 import type { FigureBox } from '../design-system'
 import type { AssetId } from './assets'
+import { lockerRoomDavidRightAlt } from './lockerRoom'
 
 // Scenes 28 to 34 of the "Guion" sheet: activity 8 "Revisa tu uniforme e
 // higiene" and David's conclusion. Elements and feedback come from the
@@ -226,8 +227,7 @@ export const uniformCheck = {
 // Scene 34
 export const uniformConclusion = {
   heading: 'Vestuario: conclusión de la revisión',
-  backgroundAlt:
-    'El vestuario del personal: un bloque de taquillas de madera de tres filas al fondo, a la izquierda un banco, un perchero con una chaqueta y un paragüero, y a la derecha un cartel en la pared, junto a la puerta.',
+  backgroundAlt: lockerRoomDavidRightAlt,
   davidAlt: 'David, de pie junto a la puerta.',
   speech: [
     'La ropa de calle no sirve como ropa de trabajo: acumula polvo, suciedad y microorganismos. El uniforme debe estar limpio al empezar la jornada, usarse solo para trabajar, cambiarse si se mancha y guardarse separado de la ropa de calle.',

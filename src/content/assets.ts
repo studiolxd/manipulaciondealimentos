@@ -40,7 +40,19 @@ export const assets = {
   receptionStandingBackground: { path: 'assets/backgrounds/reception-standing.png', width: 1920, height: 1080 },
   tabletFrameImage: { path: 'assets/backgrounds/tablet-frame.png', width: 1920, height: 1080 },
   counterTopBackground: { path: 'assets/backgrounds/counter-top.png', width: 1920, height: 1080 },
+  // The changing room, with the health poster painted on the wall by the door.
   lockerRoomBackground: { path: 'assets/backgrounds/locker-room.png', width: 1920, height: 1080 },
+  // The same room with David drawn in: standing on the right, by the door (scenes 24, 27 and 34)...
+  lockerRoomDavidRightBackground: { path: 'assets/backgrounds/locker-room-david-right.png', width: 1920, height: 1080 },
+  // ...on the left pointing at the poster (scene 25)...
+  lockerRoomDavidPointingBackground: { path: 'assets/backgrounds/locker-room-david-pointing.png', width: 1920, height: 1080 },
+  // ...and standing as in scene 24, but on the left (scene 26, dimmed behind the poster).
+  lockerRoomDavidLeftBackground: { path: 'assets/backgrounds/locker-room-david-left.png', width: 1920, height: 1080 },
+  // Activity 7: the poster in close-up, portrait like the one on the wall. Only its paper: the text is laid
+  // over it (Poster), with an icon beside the symptoms and one beside the steps, transparent PNGs.
+  healthPosterArtwork: { path: 'assets/objects/health-poster.png', width: 780, height: 1000 },
+  healthPosterSymptomsIcon: { path: 'assets/objects/health-poster-symptoms.png', width: 256, height: 256 },
+  healthPosterStepsIcon: { path: 'assets/objects/health-poster-steps.png', width: 256, height: 256 },
   davidHalfBody: { path: 'assets/characters/david-half-body.png', width: 720, height: 900 },
   // Activities 9 and 10 (scenes 35 to 40): the kitchen sink, the things on it and the pictograms.
   kitchenSinkBackground: { path: 'assets/backgrounds/kitchen-sink.png', width: 1920, height: 1080 },

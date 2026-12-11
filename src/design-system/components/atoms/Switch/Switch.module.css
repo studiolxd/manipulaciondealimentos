@@ -17,7 +17,7 @@
   cursor: pointer;
 }
 
-/* Track: outline and shadow of the buttons; mint when on. */
+/* Track: outline and shadow of the buttons; sage green when on. */
 .track {
   --track-shadow: 0 var(--slxd-switch-shadow-offset) 0 var(--slxd-switch-outline-color);
 

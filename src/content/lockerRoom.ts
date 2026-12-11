@@ -3,13 +3,15 @@ import type { GenderedText } from '@studiolxd/tramoya'
 // Scenes 24 to 27 of the "Guion" sheet: the changing room (activity 6), the
 // health poster (activity 7) and David's conclusion.
 
-const backgroundAlt =
+const room =
   'El vestuario del personal: un bloque de taquillas de madera de tres filas al fondo, a la izquierda un banco, un perchero con una chaqueta y un paragüero, y a la derecha un cartel en la pared, junto a la puerta.'
+/** David is drawn in the backgrounds, so they describe him. */
+export const lockerRoomDavidRightAlt = `${room} David está de pie a la derecha, junto a la puerta, frente a ti.`
 
 // Scene 24
 export const lockerRoom1 = {
   heading: 'Vestuario: la primera barrera eres tú',
-  backgroundAlt,
+  backgroundAlt: lockerRoomDavidRightAlt,
   davidAlt: 'David, de pie junto a la puerta.',
   speech: [
     (g) =>
@@ -23,8 +25,8 @@ export const lockerRoom1 = {
 // Scene 25
 export const lockerRoom2 = {
   heading: 'Vestuario: la higiene personal',
-  backgroundAlt,
-  davidAlt: 'David, de pie junto al cartel de la pared.',
+  backgroundAlt: `${room} David está de pie a la izquierda y señala el cartel.`,
+  davidAlt: 'David, a la izquierda, señala el cartel de la pared.',
   speech: [
     'La contaminación puede ser directa, al tocar un alimento, o indirecta, a través de la ropa, los utensilios o las superficies.',
     'Por eso la higiene personal no es solo imagen: es una medida esencial para proteger los alimentos.',
@@ -37,7 +39,7 @@ export const lockerRoom2 = {
 // Scene 26 (activity 7)
 export const healthPoster = {
   heading: 'Cartel del vestuario: la salud del manipulador',
-  backgroundAlt,
+  backgroundAlt: `${room} David está de pie a la izquierda, frente a ti.`,
   title: 'La salud del manipulador',
   lead: 'Si estás enfermo, puedes contaminar los alimentos.',
   listTitle: 'Avisa si tienes',
@@ -65,7 +67,7 @@ export const healthPoster = {
 // Scene 27
 export const lockerRoomConclusion = {
   heading: 'Vestuario: conclusión',
-  backgroundAlt,
+  backgroundAlt: lockerRoomDavidRightAlt,
   davidAlt: lockerRoom1.davidAlt,
   speech: [
     'Este cartel está disponible siempre para que todos lo podamos consultar. No queremos que nadie pueda salir perjudicado debido a una mala higiene...',

@@ -44,6 +44,14 @@
         "$type": "dimension",
         "$value": "{font.size.system-heading}"
       },
+      "notice": {
+        "$type": "dimension",
+        "$value": "{font.size.notice-title}"
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{font.size.body}"
+      },
       "panel": {
         "$type": "dimension",
         "$value": "{font.size.panel-title}"

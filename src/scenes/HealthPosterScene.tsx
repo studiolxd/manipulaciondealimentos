@@ -5,7 +5,8 @@ import { Button, Hud, Layer, Positioned, Poster, SceneFrame } from '../design-sy
 import { useGame } from '../game/game'
 
 // Scene 26 (activity 7): the health poster of the changing room in close-up,
-// over the dimmed room. The button appears after a while, so it is read first.
+// over the dimmed room, David still in it, on the left. Portrait, like the
+// poster on the wall; the button goes beside it, bottom right. The button appears after a while, so it is read first.
 export function HealthPosterScene() {
   const { sceneReady, paused, goTo } = useGame()
   const [canGoOn, setCanGoOn] = useState(false)
@@ -19,12 +20,12 @@ export function HealthPosterScene() {
   return (
     <SceneFrame
       heading={content.heading}
-      background={image('lockerRoomBackground')}
+      background={image('lockerRoomDavidLeftBackground')}
       backgroundAlt={content.backgroundAlt}
       focusHeading={sceneReady}
     >
       <Layer backdrop="dark">
-        <Positioned top={150} center="x" width={1640} height={760}>
+        <Positioned top={40} center="x" width={780} height={1000}>
           <Poster
             title={content.title}
             lead={content.lead}
@@ -33,6 +34,9 @@ export function HealthPosterScene() {
             stepsTitle={content.stepsTitle}
             steps={content.steps}
             footer={content.footer}
+            artwork={image('healthPosterArtwork')}
+            listIcon={image('healthPosterSymptomsIcon')}
+            stepsIcon={image('healthPosterStepsIcon')}
           />
         </Positioned>
       </Layer>
@@ -40,7 +44,7 @@ export function HealthPosterScene() {
         <Hud />
       </Layer>
       {canGoOn && (
-        <Positioned bottom={40} center="x" layer="over-hud">
+        <Positioned bottom={40} right={120} layer="over-hud">
           <Button claimFocus advance onClick={() => goTo('locker-room-conclusion')}>
             {content.next}
           </Button>

@@ -931,6 +931,26 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-heading-size-notice",
+    "path": "heading.size.notice",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "max(54px, calc(22px / var(--slxd-stage-scale)))",
+    "reference": "{font.size.notice-title}",
+    "description": null
+  },
+  {
+    "name": "--slxd-heading-size-section",
+    "path": "heading.size.section",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "max(32px, calc(15px / var(--slxd-stage-scale)))",
+    "reference": "{font.size.body}",
+    "description": null
+  },
+  {
     "name": "--slxd-heading-size-panel",
     "path": "heading.size.panel",
     "layer": "component",
@@ -966,7 +986,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#5f8d49",
+    "value": "#485340",
     "reference": "{color.text.title}",
     "description": null
   },
@@ -1246,7 +1266,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#0f5c45",
+    "value": "#485340",
     "reference": "{color.text.accent}",
     "description": null
   },
@@ -1546,7 +1566,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#1f9e74",
+    "value": "#485340",
     "reference": "{color.border.selected}",
     "description": null
   },
@@ -1596,7 +1616,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#0f5c45",
+    "value": "#485340",
     "reference": "{color.text.accent}",
     "description": null
   },
@@ -1616,7 +1636,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#d6cdb8",
+    "value": "#c9cfc5",
     "reference": "{color.border.subtle}",
     "description": null
   },
@@ -1731,13 +1751,13 @@ export const tokenDocs = [
     "description": null
   },
   {
-    "name": "--slxd-poster-column-gap",
-    "path": "poster.column-gap",
+    "name": "--slxd-poster-section-gap",
+    "path": "poster.section-gap",
     "layer": "component",
     "family": "spacing",
     "type": "dimension",
-    "value": "48px",
-    "reference": "{space.xl}",
+    "value": "24px",
+    "reference": "{space.sm}",
     "description": null
   },
   {
@@ -1768,26 +1788,6 @@ export const tokenDocs = [
     "type": "dimension",
     "value": "999px",
     "reference": "{radius.full}",
-    "description": null
-  },
-  {
-    "name": "--slxd-poster-border-width",
-    "path": "poster.border-width",
-    "layer": "component",
-    "family": "shape",
-    "type": "dimension",
-    "value": "calc(3px / var(--slxd-stage-scale))",
-    "reference": "{border-width.outline}",
-    "description": null
-  },
-  {
-    "name": "--slxd-poster-border-color",
-    "path": "poster.border-color",
-    "layer": "component",
-    "family": "color",
-    "type": "color",
-    "value": "#14262e",
-    "reference": "{color.border.ink}",
     "description": null
   },
   {
@@ -1831,8 +1831,8 @@ export const tokenDocs = [
     "description": null
   },
   {
-    "name": "--slxd-poster-tag-padding-block",
-    "path": "poster.tag-padding-block",
+    "name": "--slxd-poster-tag-row-gap",
+    "path": "poster.tag-row-gap",
     "layer": "component",
     "family": "spacing",
     "type": "dimension",
@@ -1841,28 +1841,8 @@ export const tokenDocs = [
     "description": null
   },
   {
-    "name": "--slxd-poster-tag-padding-inline",
-    "path": "poster.tag-padding-inline",
-    "layer": "component",
-    "family": "spacing",
-    "type": "dimension",
-    "value": "24px",
-    "reference": "{space.sm}",
-    "description": null
-  },
-  {
-    "name": "--slxd-poster-tag-background",
-    "path": "poster.tag-background",
-    "layer": "component",
-    "family": "color",
-    "type": "color",
-    "value": "#ffffff",
-    "reference": "{color.surface.default}",
-    "description": null
-  },
-  {
-    "name": "--slxd-poster-step-size",
-    "path": "poster.step-size",
+    "name": "--slxd-poster-icon-size",
+    "path": "poster.icon-size",
     "layer": "component",
     "family": "spacing",
     "type": "dimension",
@@ -1871,13 +1851,43 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-poster-dot-background",
+    "path": "poster.dot-background",
+    "layer": "component",
+    "family": "color",
+    "type": "color",
+    "value": "#485340",
+    "reference": "{color.text.accent}",
+    "description": null
+  },
+  {
+    "name": "--slxd-poster-dot-size",
+    "path": "poster.dot-size",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "16px",
+    "reference": "{space.xs}",
+    "description": null
+  },
+  {
+    "name": "--slxd-poster-step-size",
+    "path": "poster.step-size",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "32px",
+    "reference": "{space.md}",
+    "description": "Number of each step: about the height of a line of its text."
+  },
+  {
     "name": "--slxd-poster-step-background",
     "path": "poster.step-background",
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#b91c1c",
-    "reference": "{color.action.negative.background}",
+    "value": "#485340",
+    "reference": "{color.text.accent}",
     "description": null
   },
   {
@@ -1887,7 +1897,7 @@ export const tokenDocs = [
     "family": "color",
     "type": "color",
     "value": "#ffffff",
-    "reference": "{color.action.negative.text}",
+    "reference": "{color.text.inverse}",
     "description": null
   },
   {
@@ -2006,7 +2016,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#1f9e74",
+    "value": "#485340",
     "reference": "{color.border.selected}",
     "description": null
   },
@@ -2058,7 +2068,7 @@ export const tokenDocs = [
     "type": "dimension",
     "value": "4px",
     "reference": "{space.3xs}",
-    "description": "White ring between the outline and the mint dot of a chosen answer."
+    "description": "White ring between the outline and the green dot of a chosen answer."
   },
   {
     "name": "--slxd-radio-option-mark-checked",
@@ -2496,7 +2506,7 @@ export const tokenDocs = [
     "layer": "component",
     "family": "color",
     "type": "color",
-    "value": "#1f9e74",
+    "value": "#485340",
     "reference": "{color.border.selected}",
     "description": null
   },
@@ -3361,16 +3371,6 @@ export const tokenDocs = [
     "description": null
   },
   {
-    "name": "--slxd-primitive-color-sand-300",
-    "path": "primitive.color.sand.300",
-    "layer": "primitive",
-    "family": "color",
-    "type": "color",
-    "value": "#d6cdb8",
-    "reference": null,
-    "description": null
-  },
-  {
     "name": "--slxd-primitive-color-sage-300",
     "path": "primitive.color.sage.300",
     "layer": "primitive",
@@ -3381,44 +3381,24 @@ export const tokenDocs = [
     "description": "Sage green: buttons."
   },
   {
-    "name": "--slxd-primitive-color-sage-600",
-    "path": "primitive.color.sage.600",
+    "name": "--slxd-primitive-color-sage-800",
+    "path": "primitive.color.sage.800",
     "layer": "primitive",
     "family": "color",
     "type": "color",
-    "value": "#5f8d49",
+    "value": "#485340",
     "reference": null,
-    "description": "Sage green three steps darker than 300: the title of the welcome screen."
+    "description": "Sage 300 with its brightness × 0.382: a dark olive green."
   },
   {
-    "name": "--slxd-primitive-color-mint-300",
-    "path": "primitive.color.mint.300",
+    "name": "--slxd-primitive-color-sage-grey-300",
+    "path": "primitive.color.sage.grey-300",
     "layer": "primitive",
     "family": "color",
     "type": "color",
-    "value": "#a6f0d3",
+    "value": "#c9cfc5",
     "reference": null,
-    "description": "Mint: buttons and accent screens."
-  },
-  {
-    "name": "--slxd-primitive-color-mint-600",
-    "path": "primitive.color.mint.600",
-    "layer": "primitive",
-    "family": "color",
-    "type": "color",
-    "value": "#1f9e74",
-    "reference": null,
-    "description": null
-  },
-  {
-    "name": "--slxd-primitive-color-mint-800",
-    "path": "primitive.color.mint.800",
-    "layer": "primitive",
-    "family": "color",
-    "type": "color",
-    "value": "#0f5c45",
-    "reference": null,
-    "description": null
+    "description": "Sage 300 with 80 % less saturation and 81 % brightness: a pale grey-green."
   },
   {
     "name": "--slxd-primitive-color-green-700",
@@ -4466,9 +4446,9 @@ export const tokenDocs = [
     "layer": "semantic",
     "family": "color",
     "type": "color",
-    "value": "#0f5c45",
-    "reference": "{primitive.color.mint.800}",
-    "description": "Dark mint, legible on light surfaces (e.g. accent icons)."
+    "value": "#485340",
+    "reference": "{primitive.color.sage.800}",
+    "description": "Dark olive, legible on light surfaces (e.g. accent icons)."
   },
   {
     "name": "--slxd-color-text-title",
@@ -4476,8 +4456,8 @@ export const tokenDocs = [
     "layer": "semantic",
     "family": "color",
     "type": "color",
-    "value": "#5f8d49",
-    "reference": "{primitive.color.sage.600}",
+    "value": "#485340",
+    "reference": "{primitive.color.sage.800}",
     "description": "Title of the welcome screen, over the facade."
   },
   {
@@ -4586,8 +4566,8 @@ export const tokenDocs = [
     "layer": "semantic",
     "family": "color",
     "type": "color",
-    "value": "#d6cdb8",
-    "reference": "{primitive.color.sand.300}",
+    "value": "#c9cfc5",
+    "reference": "{primitive.color.sage.grey-300}",
     "description": null
   },
   {
@@ -4606,8 +4586,8 @@ export const tokenDocs = [
     "layer": "semantic",
     "family": "color",
     "type": "color",
-    "value": "#1f9e74",
-    "reference": "{primitive.color.mint.600}",
+    "value": "#485340",
+    "reference": "{primitive.color.sage.800}",
     "description": null
   },
   {
@@ -5559,6 +5539,16 @@ export const tokenDocs = [
     "value": "max(54px, calc(22px / var(--slxd-stage-scale)))",
     "reference": "max({primitive.font.size.54}, calc({primitive.screen.heading-min} / var(--slxd-stage-scale)))",
     "description": "Title of a small panel, e.g. the settings."
+  },
+  {
+    "name": "--slxd-font-size-notice-title",
+    "path": "font.size.notice-title",
+    "layer": "semantic",
+    "family": "typography",
+    "type": "dimension",
+    "value": "max(54px, calc(22px / var(--slxd-stage-scale)))",
+    "reference": "max({primitive.font.size.54}, calc({primitive.screen.heading-min} / var(--slxd-stage-scale)))",
+    "description": "Title of a printed notice, e.g. the health poster: it shares the paper with a lot of text."
   },
   {
     "name": "--slxd-font-size-choice",

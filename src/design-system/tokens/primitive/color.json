@@ -37,31 +37,19 @@
           "$value": "rgba(20, 38, 46, 0.94)"
         }
       },
-      "sand": {
-        "300": {
-          "$value": "#d6cdb8"
-        }
-      },
       "sage": {
+        "$description": "The course palette with petrol 900: sage 300 and two colours derived from it.",
         "300": {
           "$value": "#bcd8a8",
           "$description": "Sage green: buttons."
         },
-        "600": {
-          "$value": "#5f8d49",
-          "$description": "Sage green three steps darker than 300: the title of the welcome screen."
-        }
-      },
-      "mint": {
-        "300": {
-          "$value": "#a6f0d3",
-          "$description": "Mint: buttons and accent screens."
-        },
-        "600": {
-          "$value": "#1f9e74"
+        "grey-300": {
+          "$value": "#c9cfc5",
+          "$description": "Sage 300 with 80 % less saturation and 81 % brightness: a pale grey-green."
         },
         "800": {
-          "$value": "#0f5c45"
+          "$value": "#485340",
+          "$description": "Sage 300 with its brightness × 0.382: a dark olive green."
         }
       },
       "green": {

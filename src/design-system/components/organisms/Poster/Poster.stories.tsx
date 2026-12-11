@@ -17,7 +17,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <Positioned top={150} center="x" width={1640} height={760}>
+      <Positioned top={40} center="x" width={780} height={1000}>
         <Story />
       </Positioned>
     ),
@@ -28,3 +28,11 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const WithArtwork: Story = {
+  args: {
+    artwork: { src: 'assets/objects/health-poster.png', width: 780, height: 1000 },
+    listIcon: { src: 'assets/objects/health-poster-symptoms.png', width: 256, height: 256 },
+    stepsIcon: { src: 'assets/objects/health-poster-steps.png', width: 256, height: 256 },
+  },
+}
