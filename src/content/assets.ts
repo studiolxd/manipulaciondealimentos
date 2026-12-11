@@ -56,8 +56,8 @@ export const assets = {
   davidHalfBody: { path: 'assets/characters/david-half-body.png', width: 720, height: 900 },
   // Activities 9 and 10 (scenes 35 to 40): the kitchen sink, the things on it and the pictograms.
   kitchenSinkBackground: { path: 'assets/backgrounds/kitchen-sink.png', width: 1920, height: 1080 },
+  runningWater: { path: 'assets/objects/running-water.png', width: 900, height: 510 },
   washingHands: { path: 'assets/objects/washing-hands.png', width: 740, height: 440 },
-  soapDispenser: { path: 'assets/objects/soap-dispenser.png', width: 140, height: 220 },
   // Activity 9: each washing gesture in two layers, the hand underneath and the
   // one on top that follows the pointer. The same width as washingHands; the top
   // layer is taller, its forearm going on below the bottom edge so that it is
@@ -76,7 +76,6 @@ export const assets = {
   handsNailsTop: { path: 'assets/objects/hands/nails-top.png', width: 740, height: 560 },
   handsWristsBase: { path: 'assets/objects/hands/wrists-base.png', width: 740, height: 440 },
   handsWristsTop: { path: 'assets/objects/hands/wrists-top.png', width: 740, height: 560 },
-  paperTowel: { path: 'assets/objects/paper-towel.png', width: 160, height: 200 },
   washSituation1: { path: 'assets/pictograms/wash-situation-1.png', width: 400, height: 400 },
   washSituation2: { path: 'assets/pictograms/wash-situation-2.png', width: 400, height: 400 },
   washSituation3: { path: 'assets/pictograms/wash-situation-3.png', width: 400, height: 400 },

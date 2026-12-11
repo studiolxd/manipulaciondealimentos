@@ -29,19 +29,21 @@
   pointer-events: none;
 }
 
-/* Where to press, drawn over the art so it is found even before the final art is in. */
+/* The water running from the tap, behind the hands. */
+.runningWater {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Where to press on the background art (the tap, the dispensers): invisible, the
+   art itself shows them. The button around it shows the keyboard focus. */
 .zone {
   display: block;
   width: 100%;
   height: 100%;
-  border: var(--slxd-hand-washing-border-width) dashed var(--slxd-hand-washing-border-color);
   border-radius: var(--slxd-hand-washing-radius);
-  background: var(--slxd-hand-washing-zone-background);
-}
-
-.zone:not([data-target]) {
-  border-color: transparent;
-  background: transparent;
 }
 
 .object {
@@ -141,10 +143,8 @@
   font-size: var(--slxd-font-size-small);
 }
 
-/* The seven parts of step 4, in two columns so the whole checklist fits. */
+/* The seven parts of step 4, one under the other. */
 .zones {
-  columns: 2;
-  column-gap: var(--slxd-hand-washing-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -152,7 +152,6 @@
 
 .zones > li {
   font-size: var(--slxd-font-size-small);
-  break-inside: avoid;
 }
 
 .zones > li[data-done] {

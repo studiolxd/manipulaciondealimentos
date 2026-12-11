@@ -3,7 +3,6 @@ import type { ImageSource } from '../../../types'
 import { Button } from '../../atoms/Button/Button'
 import { GestureArrow, type GestureMotion } from '../../atoms/GestureArrow/GestureArrow'
 import { GestureCursor } from '../../atoms/GestureCursor/GestureCursor'
-import { Icon } from '../../atoms/Icon/Icon'
 import { Image } from '../../atoms/Image/Image'
 import { Surface } from '../../atoms/Surface/Surface'
 import { Text } from '../../atoms/Text/Text'
@@ -28,11 +27,11 @@ export interface HandPose {
 
 export interface HandWashingLabels {
   checklistTitle: string
-  /** The six steps of the checklist, in order. */
+  /** The five steps of the checklist, in order. */
   steps: string[]
   /** What to do now, one per step. */
   hints: string[]
-  /** The seven parts of step 4, in order, each with its gesture. */
+  /** The parts of the hands of the third step, in order, each with its gesture. */
   zones: readonly { label: string; hint: string; motion: HandMotion }[]
   /** Accessible names of the things to press. */
   hands: string
@@ -40,8 +39,6 @@ export interface HandWashingLabels {
   soap: string
   droplet: string
   towel: string
-  seconds: (done: number, total: number) => string
-  zone: (current: number, total: number) => string
   /** Shown when the pointer moves over the hands without the gesture of the step. */
   wrongMotion: string
 }
@@ -49,23 +46,26 @@ export interface HandWashingLabels {
 interface HandWashingProps {
   images: {
     hands: ImageSource
-    soap: ImageSource
-    towel: ImageSource
+    /** The water running from the tap, laid over the background at layout.water while the hands are under it. */
+    water?: ImageSource
+    /** Without them, the soap and the towel are painted on the background: only their zones are drawn. */
+    soap?: ImageSource
+    towel?: ImageSource
     /**
-   * The hands while rubbing (step 3) and while washing each part of step 4, in
-   * the order of labels.zones. The top layer has the width of the hands and may
-   * be taller, its forearm going on below them.
+   * The hands while washing each part (the third step), in the order of
+   * labels.zones. The top layer has the width of the hands and may be taller,
+   * its forearm going on below them.
    */
-    poses: { rub: HandPose; zones: readonly HandPose[] }
+    poses: { zones: readonly HandPose[] }
   }
   labels: HandWashingLabels
   /** Where things are on the background art, in stage pixels. */
-  layout?: { hands: Box; tap: Box; soap: Box; towel: Box }
-  /** A step was completed (0 to 5). */
-  onStepDone: (index: number) => void
+  layout?: { hands: Box; tap: Box; soap: Box; towel: Box; water: Box }
+  /** A step was completed (0 to 4). */
+  onStepDone?: (index: number) => void
   /** The player tried a step that is not next. */
   onWrongOrder: () => void
-  /** The six steps are done. */
+  /** The five steps are done. */
   onComplete: () => void
 }
 
@@ -73,17 +73,23 @@ const STAGE_WIDTH = 1920
 const TICK_MS = 100
 const WET_MS = 1500
 const RINSE_MS = 2000
-const RUB_MS = 20000
 // Movement per tick below which the hands are not being rubbed.
 const RUB_MIN_MOVE = 10
-const ZONE_PATH = 450
+// Time doing the gesture of each part of the hands. Real life asks for 20
+// seconds in all, which David tells in the conclusion.
+const ZONE_MS = 5000
 const DRY_PATH = 900
 // A key press stands for this much of each gesture (WCAG 2.5.7: no gesture is the only way).
-const KEY_RUB_MS = 1000
+const KEY_MS = 1000
 const KEY_PATH = 120
 const WRONG_COOLDOWN_MS = 3000
-const STEPS = 6
-const RUB_MOTION: HandMotion = 'circle'
+// The steps, in order.
+const WET = 0
+const SOAP = 1
+const PARTS = 2
+const RINSE = 3
+const DRY = 4
+const STEPS = 5
 // A circle: the direction of the movement keeps turning the same way, between
 // these angles per tick (a straight line barely turns; a zigzag turns around).
 const TURN_MIN = 0.1
@@ -102,12 +108,20 @@ const TOP_HAND_FOLLOW = 0.06
 // Across the gesture, the top hand moves only this fraction of the pointer.
 const TOP_HAND_ACROSS = 0.15
 
+// Below the soap, where the droplet appears when the dispenser is pressed.
+const DROPLET_GAP = 40
+
 const defaultLayout = {
-  // Down to the bottom edge of the stage: the forearms come in from there.
-  hands: { left: 340, top: 640, width: 740, height: 440 },
-  tap: { left: 560, top: 220, width: 300, height: 200 },
-  soap: { left: 1120, top: 330, width: 140, height: 220 },
-  towel: { left: 160, top: 340, width: 160, height: 200 },
+  // Down to the bottom edge of the stage: the forearms come in from there,
+  // under the spray head of the tap.
+  hands: { left: 480, top: 640, width: 740, height: 440 },
+  // The spray head; it ends above the hands so rubbing never reaches it.
+  tap: { left: 780, top: 380, width: 220, height: 230 },
+  // The dispensers painted on the kitchen-sink background.
+  soap: { left: 1196, top: 378, width: 140, height: 272 },
+  towel: { left: 306, top: 304, width: 284, height: 356 },
+  // From the spray head down to the bottom of the basin.
+  water: { left: 360, top: 570, width: 900, height: 510 },
 }
 
 interface Point {
@@ -119,7 +133,6 @@ interface View {
   step: number
   /** 0 to 1, of the current gesture. */
   progress: number
-  rubMs: number
   zone: number
   soapOut: boolean
   towel: boolean
@@ -166,16 +179,16 @@ function alongGesture(motion: HandMotion, dx: number, dy: number, heading: Headi
 }
 
 // Image + Buttons + pointer gestures: the hand-washing procedure as a motor
-// simulation. The six steps of the checklist must be done in order, each with
+// simulation. The five steps of the checklist must be done in order, each with
 // its gesture: drag the hands to the tap and hold, click the soap and drag it
-// to the hands, rub for 20 seconds, wash each part of the hands, rinse, and dry
-// with a paper towel. Every object is also a Button: with the keyboard,
-// pressing it stands for the gesture.
+// to the hands, rub each part of the hands, rinse, and dry with a paper towel.
+// Every object is also a Button: with the keyboard, pressing it stands for the
+// gesture.
 //
-// Rubbing and each part of the hands have their own gesture (a circle, up and
-// down, or side to side): an arrow shows it, an example cursor makes it once
-// moving the top hand, and only movement with that gesture counts. While the
-// player rubs, the top hand follows the pointer over the one underneath.
+// Each part of the hands has its own gesture (a circle, up and down, or side to
+// side): an arrow shows it, an example cursor makes it once moving the top hand,
+// and only movement with that gesture counts. While the player rubs, the top
+// hand follows the pointer over the one underneath.
 export function HandWashing({ images, labels, layout = defaultLayout, onStepDone, onWrongOrder, onComplete }: HandWashingProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const callbacks = useRef({ onStepDone, onWrongOrder, onComplete })
@@ -194,9 +207,8 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
     p: { x: 0, y: 0 } as Point,
     last: null as Point | null,
     hold: 0,
-    rub: 0,
     zone: 0,
-    path: 0,
+    zoneMs: 0,
     dry: 0,
     earlyRub: 0,
     tapWrong: 0,
@@ -212,7 +224,6 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
   const [view, setView] = useState<View>({
     step: 0,
     progress: 0,
-    rubMs: 0,
     zone: 0,
     soapOut: false,
     towel: false,
@@ -244,36 +255,32 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
     const done = m.step
     m.step += 1
     m.hold = 0
-    m.rub = 0
     m.zone = 0
-    m.path = 0
+    m.zoneMs = 0
     m.dry = 0
     m.earlyRub = 0
     m.offGesture = 0
-    callbacks.current.onStepDone(done)
+    callbacks.current.onStepDone?.(done)
     if (m.step === STEPS) callbacks.current.onComplete()
   }
 
   function refresh() {
     const m = model.current
     const progress =
-      m.step === 0
+      m.step === WET
         ? m.hold / WET_MS
-        : m.step === 4
+        : m.step === RINSE
           ? m.hold / RINSE_MS
-          : m.step === 2
-            ? m.rub / RUB_MS
-            : m.step === 3
-              ? m.path / ZONE_PATH
-              : m.step === 5
-                ? m.dry / DRY_PATH
-                : 0
+          : m.step === PARTS
+            ? m.zoneMs / ZONE_MS
+            : m.step === DRY
+              ? m.dry / DRY_PATH
+              : 0
     const drag = m.down && m.origin === 'droplet' ? m.p : null
     setView((v) => {
       const next: View = {
         step: m.step,
         progress: Math.min(progress, 1),
-        rubMs: m.rub,
         zone: m.zone,
         soapOut: m.soapOut,
         towel: m.towel,
@@ -283,7 +290,6 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
       }
       return v.step === next.step &&
         v.progress === next.progress &&
-        v.rubMs === next.rubMs &&
         v.zone === next.zone &&
         v.soapOut === next.soapOut &&
         v.towel === next.towel &&
@@ -319,35 +325,32 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
         return along
       }
 
-      if (m.step === 0 || m.step === 4) {
+      if (m.step === WET || m.step === RINSE) {
         // Drag from the hands to the tap and hold until the water covers them.
         m.hold = dragHands && inBox(m.p, tap) ? m.hold + TICK_MS : 0
-        if (m.hold >= (m.step === 0 ? WET_MS : RINSE_MS)) advance()
-      } else if (m.step === 2) {
-        if (onHands && gesture(RUB_MOTION) > 0) m.rub += TICK_MS
-        if (m.rub >= RUB_MS) advance()
-      } else if (m.step === 3) {
+        if (m.hold >= (m.step === WET ? WET_MS : RINSE_MS)) advance()
+      } else if (m.step === PARTS) {
         const { zones } = labelsRef.current
-        if (onHands) m.path += gesture(zones[m.zone].motion)
-        if (m.path >= ZONE_PATH) {
-          m.path = 0
+        if (onHands && gesture(zones[m.zone].motion) > 0) m.zoneMs += TICK_MS
+        if (m.zoneMs >= ZONE_MS) {
+          m.zoneMs = 0
           m.offGesture = 0
           m.zone += 1
           if (m.zone >= zones.length) advance()
         }
-      } else if (m.step === 5) {
+      } else if (m.step === DRY) {
         if (m.towel && onHands) m.dry += movedY
         if (m.dry >= DRY_PATH) advance()
       }
 
       // Doing something that is not next.
       if (m.step < STEPS && dragHands) {
-        m.tapWrong = inBox(m.p, tap) && m.step !== 0 && m.step !== 4 ? m.tapWrong + TICK_MS : 0
+        m.tapWrong = inBox(m.p, tap) && m.step !== WET && m.step !== RINSE ? m.tapWrong + TICK_MS : 0
         if (m.tapWrong >= 400) {
           m.tapWrong = 0
           wrong()
         }
-        if (m.step <= 1 && inBox(m.p, hands)) {
+        if (m.step <= SOAP && inBox(m.p, hands)) {
           m.earlyRub += moved
           if (m.earlyRub >= 300) {
             m.earlyRub = 0
@@ -367,7 +370,7 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
       const m = model.current
       if (!m.down) return
       m.p = stagePoint(event)
-      if (m.origin === 'droplet' && m.step === 1 && inBox(m.p, layoutRef.current.hands)) advance()
+      if (m.origin === 'droplet' && m.step === SOAP && inBox(m.p, layoutRef.current.hands)) advance()
       m.down = false
       m.origin = 'other'
       m.rest = null
@@ -424,7 +427,7 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
 
   function gestureOf(step: number, zone: number): HandMotion | null {
     const { zones } = labelsRef.current
-    return step === 2 ? RUB_MOTION : step === 3 ? zones[Math.min(zone, zones.length - 1)].motion : null
+    return step === PARTS ? zones[Math.min(zone, zones.length - 1)].motion : null
   }
 
   const keyboard = (event: MouseEvent) => event.detail === 0
@@ -432,7 +435,7 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
   function pressTap(event: MouseEvent) {
     const m = model.current
     if (m.step >= STEPS) return
-    if (m.step === 0 || m.step === 4) {
+    if (m.step === WET || m.step === RINSE) {
       if (keyboard(event)) advance()
     } else wrong()
     refresh()
@@ -441,14 +444,14 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
   function pressSoap() {
     const m = model.current
     if (m.step >= STEPS) return
-    if (m.step === 1) m.soapOut = true
-    else if (m.step < 1) wrong()
+    if (m.step === SOAP) m.soapOut = true
+    else if (m.step < SOAP) wrong()
     refresh()
   }
 
   function pressDroplet(event: MouseEvent) {
     // Dragging it to the hands is the gesture; with the keyboard, pressing it is.
-    if (model.current.step === 1 && keyboard(event)) {
+    if (model.current.step === SOAP && keyboard(event)) {
       advance()
       refresh()
     }
@@ -457,40 +460,37 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
   function pressTowel() {
     const m = model.current
     if (m.step >= STEPS) return
-    if (m.step === 5) m.towel = true
-    else if (m.step < 5) wrong()
+    if (m.step === DRY) m.towel = true
+    else if (m.step < DRY) wrong()
     refresh()
   }
 
   function pressHands(event: MouseEvent) {
     const m = model.current
     if (!keyboard(event) || m.step >= STEPS) return
-    if (m.step === 2) {
-      m.rub += KEY_RUB_MS
-      if (m.rub >= RUB_MS) advance()
-    } else if (m.step === 3) {
-      m.path += KEY_PATH
-      if (m.path >= ZONE_PATH) {
-        m.path = 0
+    if (m.step === PARTS) {
+      m.zoneMs += KEY_MS
+      if (m.zoneMs >= ZONE_MS) {
+        m.zoneMs = 0
         m.offGesture = 0
         m.zone += 1
         if (m.zone >= labels.zones.length) advance()
       }
-    } else if (m.step === 5 && m.towel) {
+    } else if (m.step === DRY && m.towel) {
       m.dry += KEY_PATH
       if (m.dry >= DRY_PATH) advance()
-    } else if (m.step < 2) wrong()
+    } else if (m.step < PARTS) wrong()
     refresh()
   }
 
-  const { step, progress, rubMs, zone, soapOut, towel, drag, wrongMotion, replays } = view
+  const { step, progress, zone, soapOut, towel, drag, wrongMotion, replays } = view
   const done = step >= STEPS
-  const water = (step === 0 || step === 4) && progress > 0
+  const water = (step === WET || step === RINSE) && progress > 0
   const percent = (value: number) => `${Math.round(Math.min(value, 1) * 100)}%`
   const zoneIndex = Math.min(zone, labels.zones.length - 1)
   const zoneLabel = labels.zones[zoneIndex]
   const motion = gestureOf(step, zone)
-  const pose = step === 2 ? images.poses.rub : step === 3 ? images.poses.zones[zoneIndex] : null
+  const pose = step === PARTS ? images.poses.zones[zoneIndex] : null
   // A new example at each gesture, and again after a wrong one.
   const demoKey = motion ? `${step}-${zoneIndex}-${replays}` : ''
   demoKeyRef.current = demoKey
@@ -499,6 +499,13 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
 
   return (
     <div ref={rootRef} className={styles.sim} onPointerDown={onPointerDown} onPointerMove={onPointerMove}>
+      {water && images.water && (
+        <Positioned {...layout.water}>
+          <span className={styles.runningWater}>
+            <Image source={images.water} alt="" fit="cover" />
+          </span>
+        </Positioned>
+      )}
       <Positioned {...layout.hands}>
         <div className={styles.hands} data-wet={water || undefined}>
           <Button variant="bare" aria-label={labels.hands} onClick={pressHands}>
@@ -514,7 +521,8 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
               <Image source={images.hands} alt="" fit="cover" />
             )}
           </Button>
-          {water && <span className={styles.water} style={{ height: percent(progress) }} />}
+          {/* Until there is art of the running water, a fill rises over the hands. */}
+          {water && !images.water && <span className={styles.water} style={{ height: percent(progress) }} />}
           {motion && (
             <span className={styles.guide}>
               <GestureArrow motion={motion} />
@@ -530,26 +538,30 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
 
       <Positioned {...layout.tap}>
         <Button variant="bare" aria-label={labels.tap} onClick={pressTap}>
-          <span className={styles.zone} data-target={step === 0 || step === 4 || undefined} />
+          <span className={styles.zone} />
         </Button>
       </Positioned>
 
       <Positioned {...layout.soap}>
         <Button variant="bare" aria-label={labels.soap} onClick={pressSoap}>
-          <span className={styles.object} data-target={step === 1 && !soapOut ? true : undefined}>
-            <Image source={images.soap} alt="" fit="cover" />
-          </span>
+          {images.soap ? (
+            <span className={styles.object} data-target={step === SOAP && !soapOut ? true : undefined}>
+              <Image source={images.soap} alt="" fit="cover" />
+            </span>
+          ) : (
+            <span className={styles.zone} />
+          )}
         </Button>
       </Positioned>
 
-      {soapOut && step === 1 && (
+      {soapOut && step === SOAP && (
         <div
           className={styles.droplet}
           data-dragging={drag ? true : undefined}
           style={
             drag
               ? { left: drag.x, top: drag.y }
-              : { left: layout.soap.left + layout.soap.width / 2, top: layout.soap.top + layout.soap.height + 40 }
+              : { left: layout.soap.left + layout.soap.width / 2, top: layout.soap.top + layout.soap.height + DROPLET_GAP }
           }
         >
           <Button variant="bare" aria-label={labels.droplet} data-droplet="" onClick={pressDroplet}>
@@ -560,28 +572,31 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
 
       <Positioned {...layout.towel}>
         <Button variant="bare" aria-label={labels.towel} onClick={pressTowel}>
-          <span className={styles.object} data-target={step === 5 && !towel ? true : undefined}>
-            <Image source={images.towel} alt="" fit="cover" />
-          </span>
+          {images.towel ? (
+            <span className={styles.object} data-target={step === DRY && !towel ? true : undefined}>
+              <Image source={images.towel} alt="" fit="cover" />
+            </span>
+          ) : (
+            <span className={styles.zone} />
+          )}
         </Button>
       </Positioned>
 
       {!done && (
-        <Positioned top={96} left={layout.hands.left} width={layout.hands.width}>
+        // Top left, beside the button that reopens the statement.
+        <Positioned top={24} left={128} width={720}>
           <Surface tone="opaque" padding="md" className={styles.hint}>
             <output className={styles.status}>
               <Text size="body-sm" weight="bold">
-                {step === 3 ? `${zoneLabel.label}. ${zoneLabel.hint}` : labels.hints[step]}
+                {step === PARTS ? `${zoneLabel.label}. ${zoneLabel.hint}` : labels.hints[step]}
               </Text>
-              {step === 2 && <Text size="small">{labels.seconds(Math.floor(rubMs / 1000), RUB_MS / 1000)}</Text>}
-              {step === 3 && <Text size="small">{labels.zone(Math.min(zone + 1, labels.zones.length), labels.zones.length)}</Text>}
               {motion && wrongMotion && (
                 <Text size="small" weight="bold">
                   {labels.wrongMotion}
                 </Text>
               )}
             </output>
-            {(step === 0 || step === 2 || step === 3 || step === 4 || (step === 5 && towel)) && (
+            {(step === WET || step === PARTS || step === RINSE || (step === DRY && towel)) && (
               <div className={styles.meter} aria-hidden="true">
                 <span style={{ width: percent(progress) }} />
               </div>
@@ -600,19 +615,23 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
               const state = index < step ? 'done' : index === step ? 'current' : 'todo'
               return (
                 <li key={label} className={styles.step} data-state={state}>
-                  <span className={styles.marker}>{state === 'done' ? <Icon name="correct" size="sm" /> : index + 1}</span>
+                  <span className={styles.marker}>{index + 1}</span>
                   <div>
                     <Text size="small">{label}</Text>
-                    {index === 3 && state !== 'todo' && (
+                    {/* The parts of the hands, always listed so the checklist never changes size. */}
+                    {index === PARTS && (
                       <ul className={styles.zones}>
-                        {labels.zones.map((item, i) => (
-                          <li key={item.label} data-done={state === 'done' || i < zone || undefined}>
-                            <Text as="span" size="small">
-                              {state === 'done' || i < zone ? '✓ ' : ''}
-                              {item.label}
-                            </Text>
-                          </li>
-                        ))}
+                        {labels.zones.map((item, i) => {
+                          const partDone = state === 'done' || (state === 'current' && i < zone)
+                          return (
+                            <li key={item.label} data-done={partDone || undefined}>
+                              <Text as="span" size="small">
+                                {partDone ? '✓ ' : '– '}
+                                {item.label}
+                              </Text>
+                            </li>
+                          )
+                        })}
                       </ul>
                     )}
                   </div>

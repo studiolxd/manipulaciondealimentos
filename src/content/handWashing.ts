@@ -22,16 +22,15 @@ export const handWashing = {
   steps: [
     'Mojar las manos con agua potable.',
     'Aplicar jabón líquido suficiente.',
-    'Frotar durante al menos 20 segundos.',
-    'Limpiar bien las palmas, el dorso, los espacios entre los dedos, las yemas, los pulgares, las uñas y las muñecas.',
+    // The checklist lists the parts (zones) below it.
+    'Limpiar bien, frotando durante al menos 20 segundos, estas zonas:',
     'Aclarar completamente con agua corriente.',
     'Secar bien las manos con papel desechable.',
   ],
-  // What to do now, one per step (step 4 uses the hint of each part).
+  // What to do now, one per step (the third uses the hint of each part).
   hints: [
     'Arrastra las manos hasta el grifo y mantén pulsado hasta que el agua las cubra.',
     'Pulsa el dosificador de jabón y arrastra el jabón hasta las manos.',
-    'Frota las palmas entre sí con movimientos circulares y rápidos.',
     '',
     'Arrastra de nuevo las manos hasta el grifo y mantén pulsado hasta que desaparezca toda la espuma.',
     'Coge una toalla de papel y frótala sobre las manos de arriba abajo hasta que queden secas.',
@@ -54,11 +53,7 @@ export const handWashing = {
   soap: 'Dosificador de jabón',
   droplet: 'Jabón. Con el teclado, pulsa Intro para echarlo en las manos.',
   towel: 'Toalla de papel',
-  seconds: (done: number, total: number) => `${done} de ${total} segundos`,
-  zone: (current: number, total: number) => `Zona ${current} de ${total}`,
   /** Feedback of each step, in order. */
-  stepFeedback: ['¡Bien hecho!', '¡Muy bien!', '¡Perfecto!', '¡Estupendo!', '¡Fabuloso!', '¡Excelente!'],
-  wrongOrder: 'Aún no es el turno de ese paso. Sigue la checklist en orden: cada paso prepara el siguiente.',
   next: 'Continuar',
 }
 
@@ -69,6 +64,7 @@ export const handWashingConclusion = {
   davidAlt: 'David, de pie junto al fregadero.',
   speech: [
     'Lavarse las manos correctamente no es un gesto simbólico: es el primer paso y el más importante para evitar la contaminación de los alimentos. Mojar, enjabonar, frotar, aclarar, secar con papel desechable y no volver a tocar superficies sucias son pasos que, en conjunto, marcan la diferencia entre unas manos seguras y unas manos que contaminan.',
+    'En la actividad lo hemos hecho rápido, pero en la vida real hay que frotar las manos durante al menos 20 segundos, sin olvidar ninguna zona: palmas, dorso, espacios entre los dedos, yemas, pulgares, uñas y muñecas.',
     'Recuerda: un lavado correcto protege al consumidor y protege también al propio manipulador.',
     'Pero no basta con saber lavarse: hay que saber cuándo hacerlo. Durante una jornada, las manos tocan decenas de cosas… y no todas son igual de seguras. Vamos a comprobarlo.',
   ],

@@ -10,10 +10,7 @@ const meta = {
   args: {
     images: {
       hands: fixtures.kitchen,
-      soap: fixtures.worker,
-      towel: fixtures.worker,
       poses: {
-        rub: { base: fixtures.kitchen, top: fixtures.worker },
         zones: [
           { base: fixtures.kitchen, top: fixtures.worker },
           { base: fixtures.kitchen, top: fixtures.worker },
@@ -26,15 +23,13 @@ const meta = {
       steps: [
         'Mojar las manos con agua potable.',
         'Aplicar jabón líquido suficiente.',
-        'Frotar durante al menos 20 segundos.',
-        'Limpiar palmas, dorso, dedos, yemas, pulgares, uñas y muñecas.',
+        'Limpiar bien, frotando durante al menos 20 segundos, estas zonas:',
         'Aclarar completamente con agua corriente.',
         'Secar bien las manos con papel desechable.',
       ],
       hints: [
         'Arrastra las manos hasta el grifo y mantén pulsado hasta que el agua las cubra.',
         'Pulsa el dosificador de jabón y arrastra el jabón hasta las manos.',
-        'Frota las palmas entre sí con movimientos circulares y rápidos.',
         '',
         'Arrastra de nuevo las manos hasta el grifo y mantén pulsado hasta que desaparezca la espuma.',
         'Coge una toalla de papel y frótala sobre las manos de arriba abajo.',
@@ -49,8 +44,6 @@ const meta = {
       soap: 'Dosificador de jabón',
       droplet: 'Jabón',
       towel: 'Toalla de papel',
-      seconds: (done: number, total: number) => `${done} de ${total} segundos`,
-      zone: (current: number, total: number) => `Zona ${current} de ${total}`,
       wrongMotion: 'Ese no es el movimiento: fíjate en la flecha y en el cursor de ejemplo.',
     },
     onStepDone: fn(),
