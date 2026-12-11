@@ -311,6 +311,7 @@
   --slxd-gesture-cursor-stroke: var(--slxd-color-border-ink);
   --slxd-hand-washing-gap: var(--slxd-space-sm);
   --slxd-hand-washing-item-gap: var(--slxd-space-xs);
+  --slxd-hand-washing-step-padding-block: var(--slxd-space-2xs); /** Space above and below each step of the checklist, so the six steps fit. */
   --slxd-hand-washing-radius: var(--slxd-radius-md);
   --slxd-hand-washing-radius-full: var(--slxd-radius-full);
   --slxd-hand-washing-border-width: var(--slxd-border-width-outline);
@@ -416,6 +417,7 @@
   --slxd-notebook-border-color: var(--slxd-color-border-ink);
   --slxd-notebook-spine-width: var(--slxd-border-width-strong);
   --slxd-option-buttons-gap: var(--slxd-space-xl);
+  --slxd-pictogram-card-gap: var(--slxd-space-sm); /** Between the pictogram and the text. */
   --slxd-poster-gap: var(--slxd-space-sm);
   --slxd-poster-section-gap: var(--slxd-space-sm);
   --slxd-poster-paragraph-gap: var(--slxd-space-xs);

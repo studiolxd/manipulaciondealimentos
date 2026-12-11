@@ -30,6 +30,8 @@ interface DialogueSceneProps {
     /** Voice-over of each block (see SpeechBubble). */
     voice?: (readonly VoiceClip[] | undefined)[]
     tail?: 'left' | 'right' | 'bottom'
+    /** Called with the index of each block as it appears (see SpeechBubble). */
+    onBlock?: (index: number) => void
   }
   /** Button shown when the speech ends; it takes the player to another scene. */
   action: { label: string; onClick: () => void }
@@ -40,7 +42,7 @@ interface DialogueSceneProps {
 // player, who continues when the speech ends.
 export function DialogueScene({ heading, background, backgroundAlt, ready, character, speech, action, hud }: DialogueSceneProps) {
   const [finished, setFinished] = useState(false)
-  const { speaker, blocks, voice, tail, ...speechBox } = speech
+  const { speaker, blocks, voice, tail, onBlock, ...speechBox } = speech
 
   return (
     <SceneFrame heading={heading} background={background} backgroundAlt={backgroundAlt} focusHeading={ready}>
@@ -51,7 +53,7 @@ export function DialogueScene({ heading, background, backgroundAlt, ready, chara
       )}
       {ready && (
         <Positioned {...speechBox}>
-          <SpeechBubble speaker={speaker} blocks={blocks} voice={voice} tail={tail} onFinished={() => setFinished(true)} />
+          <SpeechBubble speaker={speaker} blocks={blocks} voice={voice} tail={tail} onBlock={onBlock} onFinished={() => setFinished(true)} />
         </Positioned>
       )}
       {finished && (

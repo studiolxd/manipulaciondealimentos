@@ -8,17 +8,23 @@ import { lockerRoomDavidRightAlt } from './lockerRoom'
 // "Actividades de aprendizaje" sheet.
 //
 // Each element has its boxes on the worker picture (420×1000) or on the picture
-// of the hands (1200×600), and a layer for each state, as large as its box: the
-// final art must keep these sizes and places, or the boxes must follow it.
+// of the hands (1200×600). Each box has a layer for each state, as large as the
+// box. The worker picture is the figure with a hole in every box; the layers
+// come from the picture with the faults and the one corrected in Magnific, and
+// fill the hole.
+
+/** A box of the picture with its layer for each state. */
+export interface UniformBox extends FigureBox {
+  problem: AssetId
+  corrected: AssetId
+}
 
 export interface UniformElement {
   id: string
   /** Accessible name of what is pressed, e.g. "Oreja". */
   label: string
   /** Where it is; pressing any of its boxes corrects it (e.g. both ears). */
-  boxes: FigureBox[]
-  problem: AssetId
-  corrected: AssetId
+  boxes: UniformBox[]
   feedback: string
 }
 
@@ -55,44 +61,45 @@ export const uniformCheck = {
   feedbackContinue: 'Continuar',
   workers: [
     {
-      id: 'worker1',
-      label: 'Personaje 1: hombre con camisa blanca, pantalón negro largo, gorro y zapatos negros',
-      image: 'worker1',
-      hands: 'worker1Hands',
+      id: 'worker4',
+      label: 'Personaje 1: mujer con camisa blanca, pantalón negro, gorro de cocina y zapatos de tacón',
+      image: 'worker4',
+      hands: 'worker4Hands',
       elements: [
         {
-          id: 'beard',
-          label: 'Barba',
-          boxes: [{ x: 150, y: 170, width: 120, height: 70 }],
-          problem: 'worker1BeardProblem',
-          corrected: 'worker1BeardCorrected',
-          feedback: '¡Bien! La barba puede acumular microorganismos y restos de comida. Debe cubrirse con una redecilla de protección.',
+          id: 'hair',
+          label: 'Pelo',
+          boxes: [
+            { x: 116, y: 140, width: 74, height: 186, problem: 'worker4Hair1Problem', corrected: 'worker4Hair1Corrected' },
+            { x: 228, y: 140, width: 82, height: 180, problem: 'worker4Hair2Problem', corrected: 'worker4Hair2Corrected' },
+          ],
+          feedback: '¡Bien! El pelo debe llevarse recogido y cubierto por el gorro para evitar que caiga en los alimentos.',
         },
         {
-          id: 'phone',
-          label: 'Bolsillo',
-          boxes: [{ x: 235, y: 290, width: 70, height: 80 }],
-          problem: 'worker1PhoneProblem',
-          corrected: 'worker1PhoneCorrected',
-          feedback: '¡Muy bien! El móvil acumula microorganismos y no debe llevarse durante la manipulación de alimentos.',
+          id: 'armpits',
+          label: 'Axilas',
+          boxes: [
+            { x: 100, y: 306, width: 60, height: 98, problem: 'worker4Armpits1Problem', corrected: 'worker4Armpits1Corrected' },
+            { x: 262, y: 306, width: 62, height: 96, problem: 'worker4Armpits2Problem', corrected: 'worker4Armpits2Corrected' },
+          ],
+          feedback: '¡Correcto! La higiene corporal es imprescindible. Una ropa limpia no sustituye una higiene personal adecuada.',
         },
         {
-          id: 'earring',
-          label: 'Oreja',
-          boxes: [{ x: 290, y: 110, width: 40, height: 80 }],
-          problem: 'worker1EarringProblem',
-          corrected: 'worker1EarringCorrected',
-          feedback: '¡Bien visto! Los pendientes grandes pueden caerse y contaminar los alimentos. No deben llevarse durante la jornada.',
+          id: 'shoes',
+          label: 'Zapatos',
+          boxes: [{ x: 104, y: 884, width: 212, height: 96, problem: 'worker4ShoesProblem', corrected: 'worker4ShoesCorrected' }],
+          feedback: '¡Muy bien! El calzado debe ser apropiado para trabajar: cerrado, cómodo, antideslizante y seguro.',
         },
       ],
       handElements: [
         {
           id: 'nails',
           label: 'Uñas',
-          boxes: [{ x: 120, y: 40, width: 380, height: 170 }, { x: 700, y: 40, width: 380, height: 170 }],
-          problem: 'worker1NailsProblem',
-          corrected: 'worker1NailsCorrected',
-          feedback: '¡Correcto! Las uñas sucias son un foco de contaminación. Hay que mantenerlas cortas y limpias.',
+          boxes: [
+            { x: 120, y: 40, width: 380, height: 170, problem: 'worker4NailsProblem', corrected: 'worker4NailsCorrected' },
+            { x: 700, y: 40, width: 380, height: 170, problem: 'worker4NailsProblem', corrected: 'worker4NailsCorrected' },
+          ],
+          feedback: '¡Bien visto! El esmalte puede desprenderse y caer en los alimentos. Las uñas deben llevarse sin pintar, cortas y limpias.',
         },
       ],
     },
@@ -105,33 +112,25 @@ export const uniformCheck = {
         {
           id: 'shirt',
           label: 'Camiseta',
-          boxes: [{ x: 100, y: 240, width: 220, height: 290 }],
-          problem: 'worker2ShirtProblem',
-          corrected: 'worker2ShirtCorrected',
+          boxes: [{ x: 42, y: 192, width: 336, height: 410, problem: 'worker2ShirtProblem', corrected: 'worker2ShirtCorrected' }],
           feedback: '¡Correcto! La ropa de calle no sirve como uniforme. Debe usarse la camisa del uniforme, limpia.',
         },
         {
           id: 'watch',
           label: 'Muñeca',
-          boxes: [{ x: 40, y: 540, width: 70, height: 60 }],
-          problem: 'worker2WatchProblem',
-          corrected: 'worker2WatchCorrected',
+          boxes: [{ x: 46, y: 500, width: 60, height: 62, problem: 'worker2WatchProblem', corrected: 'worker2WatchCorrected' }],
           feedback: '¡Bien! El reloj puede acumular suciedad y microorganismos. Debe retirarse antes de manipular alimentos.',
         },
         {
           id: 'stain',
           label: 'Pantalón',
-          boxes: [{ x: 170, y: 700, width: 80, height: 70 }],
-          problem: 'worker2StainProblem',
-          corrected: 'worker2StainCorrected',
+          boxes: [{ x: 114, y: 622, width: 60, height: 114, problem: 'worker2StainProblem', corrected: 'worker2StainCorrected' }],
           feedback: '¡Muy bien! El uniforme debe estar limpio. Si se mancha, hay que cambiarlo o limpiarlo.',
         },
         {
           id: 'cap',
           label: 'Cabeza',
-          boxes: [{ x: 140, y: 20, width: 140, height: 70 }],
-          problem: 'worker2CapProblem',
-          corrected: 'worker2CapCorrected',
+          boxes: [{ x: 126, y: 28, width: 160, height: 152, problem: 'worker2CapProblem', corrected: 'worker2CapCorrected' }],
           feedback: '¡Correcto! El gorro de cocina es obligatorio para evitar que el pelo caiga en los alimentos.',
         },
       ],
@@ -146,25 +145,22 @@ export const uniformCheck = {
         {
           id: 'earrings',
           label: 'Orejas',
-          boxes: [{ x: 90, y: 110, width: 40, height: 90 }, { x: 290, y: 110, width: 40, height: 90 }],
-          problem: 'worker3EarringsProblem',
-          corrected: 'worker3EarringsCorrected',
+          boxes: [
+            { x: 138, y: 170, width: 62, height: 62, problem: 'worker3Earrings1Problem', corrected: 'worker3Earrings1Corrected' },
+            { x: 226, y: 170, width: 62, height: 62, problem: 'worker3Earrings2Problem', corrected: 'worker3Earrings2Corrected' },
+          ],
           feedback: '¡Bien! Los pendientes grandes pueden desprenderse y contaminar los alimentos. Deben retirarse.',
         },
         {
           id: 'bracelet',
           label: 'Muñeca',
-          boxes: [{ x: 310, y: 540, width: 70, height: 60 }],
-          problem: 'worker3BraceletProblem',
-          corrected: 'worker3BraceletCorrected',
+          boxes: [{ x: 308, y: 514, width: 62, height: 74, problem: 'worker3BraceletProblem', corrected: 'worker3BraceletCorrected' }],
           feedback: '¡Correcto! Las joyas acumulan suciedad y pueden caerse. No deben llevarse durante la manipulación.',
         },
         {
           id: 'cap',
           label: 'Cabeza',
-          boxes: [{ x: 140, y: 20, width: 140, height: 70 }],
-          problem: 'worker3CapProblem',
-          corrected: 'worker3CapCorrected',
+          boxes: [{ x: 118, y: 16, width: 174, height: 160, problem: 'worker3CapProblem', corrected: 'worker3CapCorrected' }],
           feedback: '¡Correcto! El gorro de cocina es obligatorio para evitar que el pelo caiga en los alimentos.',
         },
       ],
@@ -172,52 +168,48 @@ export const uniformCheck = {
         {
           id: 'nails',
           label: 'Uñas',
-          boxes: [{ x: 120, y: 40, width: 380, height: 170 }, { x: 700, y: 40, width: 380, height: 170 }],
-          problem: 'worker3NailsProblem',
-          corrected: 'worker3NailsCorrected',
+          boxes: [
+            { x: 120, y: 40, width: 380, height: 170, problem: 'worker3NailsProblem', corrected: 'worker3NailsCorrected' },
+            { x: 700, y: 40, width: 380, height: 170, problem: 'worker3NailsProblem', corrected: 'worker3NailsCorrected' },
+          ],
           feedback: '¡Muy bien! Las uñas deben estar cortas y limpias para evitar acumular suciedad y contaminar los alimentos.',
         },
       ],
     },
     {
-      id: 'worker4',
-      label: 'Personaje 4: mujer con camisa blanca, pantalón negro, gorro de cocina y zapatos de tacón',
-      image: 'worker4',
-      hands: 'worker4Hands',
+      id: 'worker1',
+      label: 'Personaje 4: hombre con camisa blanca, pantalón negro largo, gorro y zapatos negros',
+      image: 'worker1',
+      hands: 'worker1Hands',
       elements: [
         {
-          id: 'hair',
-          label: 'Pelo',
-          boxes: [{ x: 100, y: 120, width: 40, height: 180 }, { x: 280, y: 120, width: 40, height: 180 }],
-          problem: 'worker4HairProblem',
-          corrected: 'worker4HairCorrected',
-          feedback: '¡Bien! El pelo debe llevarse recogido y cubierto por el gorro para evitar que caiga en los alimentos.',
+          id: 'beard',
+          label: 'Barba',
+          boxes: [{ x: 160, y: 150, width: 100, height: 90, problem: 'worker1BeardProblem', corrected: 'worker1BeardCorrected' }],
+          feedback: '¡Bien! La barba puede acumular microorganismos y restos de comida. Debe cubrirse con una redecilla de protección.',
         },
         {
-          id: 'armpits',
-          label: 'Axilas',
-          boxes: [{ x: 90, y: 300, width: 60, height: 70 }, { x: 270, y: 300, width: 60, height: 70 }],
-          problem: 'worker4ArmpitsProblem',
-          corrected: 'worker4ArmpitsCorrected',
-          feedback: '¡Correcto! La higiene corporal es imprescindible. Una ropa limpia no sustituye una higiene personal adecuada.',
+          id: 'phone',
+          label: 'Bolsillo',
+          boxes: [{ x: 248, y: 286, width: 60, height: 60, problem: 'worker1PhoneProblem', corrected: 'worker1PhoneCorrected' }],
+          feedback: '¡Muy bien! El móvil acumula microorganismos y no debe llevarse durante la manipulación de alimentos.',
         },
         {
-          id: 'shoes',
-          label: 'Zapatos',
-          boxes: [{ x: 110, y: 920, width: 200, height: 70 }],
-          problem: 'worker4ShoesProblem',
-          corrected: 'worker4ShoesCorrected',
-          feedback: '¡Muy bien! El calzado debe ser apropiado para trabajar: cerrado, cómodo, antideslizante y seguro.',
+          id: 'earring',
+          label: 'Oreja',
+          boxes: [{ x: 222, y: 158, width: 62, height: 62, problem: 'worker1EarringProblem', corrected: 'worker1EarringCorrected' }],
+          feedback: '¡Bien visto! Los pendientes grandes pueden caerse y contaminar los alimentos. No deben llevarse durante la jornada.',
         },
       ],
       handElements: [
         {
           id: 'nails',
           label: 'Uñas',
-          boxes: [{ x: 120, y: 40, width: 380, height: 170 }, { x: 700, y: 40, width: 380, height: 170 }],
-          problem: 'worker4NailsProblem',
-          corrected: 'worker4NailsCorrected',
-          feedback: '¡Bien visto! El esmalte puede desprenderse y caer en los alimentos. Las uñas deben llevarse sin pintar, cortas y limpias.',
+          boxes: [
+            { x: 120, y: 40, width: 380, height: 170, problem: 'worker1NailsProblem', corrected: 'worker1NailsCorrected' },
+            { x: 700, y: 40, width: 380, height: 170, problem: 'worker1NailsProblem', corrected: 'worker1NailsCorrected' },
+          ],
+          feedback: '¡Correcto! Las uñas sucias son un foco de contaminación. Hay que mantenerlas cortas y limpias.',
         },
       ],
     },

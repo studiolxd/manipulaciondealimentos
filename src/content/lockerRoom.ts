@@ -25,7 +25,10 @@ export const lockerRoom1 = {
 // Scene 25
 export const lockerRoom2 = {
   heading: 'Vestuario: la higiene personal',
-  backgroundAlt: `${room} David está de pie a la izquierda y señala el cartel.`,
+  backgroundAlt: `${room} David está de pie a la izquierda, frente a ti.`,
+  /** When David mentions the poster (the last block), he points at it. */
+  pointAtBlock: 3,
+  pointingAlt: `${room} David está de pie a la izquierda y señala el cartel.`,
   davidAlt: 'David, a la izquierda, señala el cartel de la pared.',
   speech: [
     'La contaminación puede ser directa, al tocar un alimento, o indirecta, a través de la ropa, los utensilios o las superficies.',

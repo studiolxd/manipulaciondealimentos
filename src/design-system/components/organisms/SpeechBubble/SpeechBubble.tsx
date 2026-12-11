@@ -1,4 +1,5 @@
 import { useDialogue } from '@studiolxd/tramoya'
+import { useEffect } from 'react'
 import { useDesignSystem } from '../../../hooks/useDesignSystem'
 import { Surface } from '../../atoms/Surface/Surface'
 import { IconButton } from '../../molecules/IconButton/IconButton'
@@ -22,6 +23,8 @@ interface SpeechBubbleProps {
   viewTransitionName?: string
   /** Called once the last block is fully shown. */
   onFinished?: () => void
+  /** Called with the index of each block as it appears, the first one included (e.g. to change the scene with the speech). */
+  onBlock?: (index: number) => void
   /** When given, the bubble keeps its button on the last block and a final click calls this. */
   onDismiss?: () => void
 }
@@ -36,10 +39,12 @@ export function SpeechBubble({
   tail = 'left',
   viewTransitionName,
   onFinished,
+  onBlock,
   onDismiss,
 }: SpeechBubbleProps) {
   const { strings } = useDesignSystem()
   const { index, shown, skipRequested, finished, advance, markTyped } = useDialogue(blocks.length, { onFinished, onDismiss })
+  useEffect(() => onBlock?.(index), [index, onBlock])
 
   return (
     // Pointer users click the bubble; the hidden button inside is the keyboard and screen reader control.

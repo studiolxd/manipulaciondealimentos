@@ -21,6 +21,7 @@ export const fixtures = {
   cameraVideo: sample('assets/cameras/video-1.mp4', 1280, 720),
   kitchen: sample('assets/kitchen/kitchen.png', 1600, 1000),
   worker: sample('assets/uniform/worker2.png', 420, 1000),
-  workerWatch: sample('assets/uniform/worker2-watch-problem.png', 70, 60),
-  workerNoWatch: sample('assets/uniform/worker2-watch-corrected.png', 70, 60),
+  workerWatch: sample('assets/uniform/worker2-watch-problem.png', 60, 62),
+  workerNoWatch: sample('assets/uniform/worker2-watch-corrected.png', 60, 62),
+  pictogram: sample('assets/pictograms/wash-situation-1.png', 400, 400),
 }

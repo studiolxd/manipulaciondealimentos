@@ -691,6 +691,16 @@ export const tokenDocs = [
     "description": null
   },
   {
+    "name": "--slxd-hand-washing-step-padding-block",
+    "path": "hand-washing.step-padding-block",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "8px",
+    "reference": "{space.2xs}",
+    "description": "Space above and below each step of the checklist, so the six steps fit."
+  },
+  {
     "name": "--slxd-hand-washing-radius",
     "path": "hand-washing.radius",
     "layer": "component",
@@ -1739,6 +1749,16 @@ export const tokenDocs = [
     "value": "48px",
     "reference": "{space.xl}",
     "description": null
+  },
+  {
+    "name": "--slxd-pictogram-card-gap",
+    "path": "pictogram-card.gap",
+    "layer": "component",
+    "family": "spacing",
+    "type": "dimension",
+    "value": "24px",
+    "reference": "{space.sm}",
+    "description": "Between the pictogram and the text."
   },
   {
     "name": "--slxd-poster-gap",

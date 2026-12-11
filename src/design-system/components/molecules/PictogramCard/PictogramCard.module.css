@@ -1,0 +1,10 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--slxd-pictogram-card-gap);
+}
+
+.pictogram {
+  display: flex;
+  justify-content: center;
+}

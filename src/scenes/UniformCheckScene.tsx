@@ -21,13 +21,13 @@ const key = (worker: Worker, element: UniformElement) => `${worker.id}:${element
 
 function spots(worker: Worker, elements: UniformElement[], fixed: ReadonlySet<string>): FigureSpot[] {
   return elements.flatMap((element) =>
-    element.boxes.map((box, i) => ({
+    element.boxes.map(({ problem, corrected, ...box }, i) => ({
       ...box,
       id: `${element.id}:${i}`,
       label: element.label,
       fixed: fixed.has(key(worker, element)),
-      problem: image(element.problem),
-      corrected: image(element.corrected),
+      problem: image(problem),
+      corrected: image(corrected),
     })),
   )
 }

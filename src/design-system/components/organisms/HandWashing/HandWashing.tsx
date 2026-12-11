@@ -590,9 +590,11 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
         </Positioned>
       )}
 
-      <Positioned top={140} right={64} width={520}>
+      <Positioned top={96} right={64} width={520}>
         <Surface tone="opaque" padding="md" className={styles.checklist}>
-          <Text weight="bold">{labels.checklistTitle}</Text>
+          <Text size="body-sm" weight="bold">
+            {labels.checklistTitle}
+          </Text>
           <ol className={styles.steps}>
             {labels.steps.map((label, index) => {
               const state = index < step ? 'done' : index === step ? 'current' : 'todo'
@@ -600,7 +602,7 @@ export function HandWashing({ images, labels, layout = defaultLayout, onStepDone
                 <li key={label} className={styles.step} data-state={state}>
                   <span className={styles.marker}>{state === 'done' ? <Icon name="correct" size="sm" /> : index + 1}</span>
                   <div>
-                    <Text size="body-sm">{label}</Text>
+                    <Text size="small">{label}</Text>
                     {index === 3 && state !== 'todo' && (
                       <ul className={styles.zones}>
                         {labels.zones.map((item, i) => (

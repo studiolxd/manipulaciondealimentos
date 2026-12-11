@@ -48,9 +48,16 @@ export function LockerRoomIntroScene() {
   return <StandingDavidScene content={lockerRoom1} background="lockerRoomDavidRightBackground" next="locker-room-hygiene" />
 }
 
-// Scene 25: David on the left, pointing at the poster on the right.
+// Scene 25: David on the left, standing; he points at the poster on the right when he mentions it.
 export function LockerRoomHygieneScene() {
-  return <StandingDavidScene content={lockerRoom2} background="lockerRoomDavidPointingBackground" next="health-poster" />
+  return (
+    <StandingDavidScene
+      content={lockerRoom2}
+      background="lockerRoomDavidLeftBackground"
+      changeAt={{ block: lockerRoom2.pointAtBlock, background: 'lockerRoomDavidPointingBackground', backgroundAlt: lockerRoom2.pointingAlt }}
+      next="health-poster"
+    />
+  )
 }
 
 // Scene 27

@@ -110,7 +110,6 @@
 .steps {
   display: flex;
   flex-direction: column;
-  gap: var(--slxd-hand-washing-item-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -120,7 +119,7 @@
   display: flex;
   gap: var(--slxd-hand-washing-item-gap);
   align-items: flex-start;
-  padding: var(--slxd-hand-washing-item-gap);
+  padding: var(--slxd-hand-washing-step-padding-block) var(--slxd-hand-washing-item-gap);
   border-radius: var(--slxd-hand-washing-radius);
 }
 
@@ -139,15 +138,21 @@
   place-items: center;
   min-width: var(--slxd-size-icon-sm);
   font-family: var(--slxd-font-family-display);
-  font-size: var(--slxd-font-size-body-sm);
+  font-size: var(--slxd-font-size-small);
 }
 
+/* The seven parts of step 4, in two columns so the whole checklist fits. */
 .zones {
-  display: flex;
-  flex-direction: column;
+  columns: 2;
+  column-gap: var(--slxd-hand-washing-gap);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.zones > li {
+  font-size: var(--slxd-font-size-small);
+  break-inside: avoid;
 }
 
 .zones > li[data-done] {

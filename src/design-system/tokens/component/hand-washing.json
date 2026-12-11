@@ -9,6 +9,11 @@
       "$type": "dimension",
       "$value": "{space.xs}"
     },
+    "step-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.2xs}",
+      "$description": "Space above and below each step of the checklist, so the six steps fit."
+    },
     "radius": {
       "$type": "dimension",
       "$value": "{radius.md}"

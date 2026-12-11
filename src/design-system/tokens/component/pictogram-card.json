@@ -1,0 +1,10 @@
+{
+  "pictogram-card": {
+    "$description": "Paper card with a centred pictogram and its text (PictogramCard).",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the pictogram and the text."
+    }
+  }
+}

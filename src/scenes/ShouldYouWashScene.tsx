@@ -5,13 +5,10 @@ import {
   ActivityScene,
   Button,
   FeedbackPanel,
-  Image,
   Label,
   Layer,
+  PictogramCard,
   Positioned,
-  Surface,
-  Text,
-  VisuallyHidden,
   type Feedback,
 } from '../design-system'
 import { useGame } from '../game/game'
@@ -83,13 +80,7 @@ export function ShouldYouWashScene() {
     >
       <Layer inert={shown !== null}>
         <Positioned top={150} center="x" width={640}>
-          <Surface key={current.id} tone="paper" padding="lg">
-            <Image source={image(current.pictogram)} alt="" width={400} height={400} />
-            <Text weight="bold">
-              <VisuallyHidden>{activity.cardLabel}: </VisuallyHidden>
-              {current.text}
-            </Text>
-          </Surface>
+          <PictogramCard key={current.id} pictogram={image(current.pictogram)} label={activity.cardLabel} text={current.text} />
         </Positioned>
         <Positioned bottom={64} centerAt={780}>
           <Button variant="choice-positive" aria-label={activity.yesButton} onClick={() => answer(true)}>
